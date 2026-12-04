@@ -1,24 +1,27 @@
 ﻿using NUnit.Framework;
-using OpenQA.Selenium;
-using OpenQA.Selenium.Interactions;
+using Sandwitch.Test.Client.Pages;
 
 namespace Sandwitch.Test.Client.Components;
 
 [TestFixture]
 public class StatesTest : BaseTest
 {
+    private StatesPage StatesPage;
+
+    [SetUp]
+    public new void SetUp()
+    {
+        StatesPage = new StatesPage(Driver, Wait);
+    }
+
     [Test]
     public void Add()
     {
-        Wait.Until(d => d.FindElement(By.Id("nav-toggle"))).Click();
+        StatesPage.NavigateToStates().ClickAddButton();
 
-        Wait.Until(d => d.FindElement(By.Id("nav-states"))).Click();
+        Assert.That(StatesPage.IsAddModalDisplayed(), Is.True);
 
-        Wait.Until(d => d.FindElement(By.ClassName("add-button"))).Click();
-
-        Wait.Until(d => d.FindElement(By.Id("state-add-modal")).Displayed);
-
-        new Actions(Driver).KeyDown(Keys.Escape).Perform();
+        StatesPage.PressEscape();
 
         Assert.Pass();
     }
@@ -26,15 +29,11 @@ public class StatesTest : BaseTest
     [Test]
     public void Edit()
     {
-        Wait.Until(d => d.FindElement(By.Id("nav-toggle"))).Click();
+        StatesPage.NavigateToStates().ClickFirstTableCell();
 
-        Wait.Until(d => d.FindElement(By.Id("nav-states"))).Click();
+        Assert.That(StatesPage.IsUpdateModalDisplayed(), Is.True);
 
-        Wait.Until(d => d.FindElements(By.TagName("td")).First()).Click();
-
-        Wait.Until(d => d.FindElement(By.Id("state-update-modal")).Displayed);
-
-        new Actions(Driver).KeyDown(Keys.Escape).Perform();
+        StatesPage.PressEscape();
 
         Assert.Pass();
     }

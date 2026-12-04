@@ -53,10 +53,7 @@ public class BaseTest
 
 
     [OneTimeTearDown]
-    public void OneTimeTearDown()
-    {
-        Driver.Quit();
-    }
+    public void OneTimeTearDown() => Driver.Quit();
 
     [TearDown]
     public void TearDown()
@@ -76,9 +73,8 @@ public class BaseTest
         }
     }
 
-    private NetworkResponseHandler SetUpNetworkResponseHandler()
-    {
-        return new NetworkResponseHandler
+    private NetworkResponseHandler SetUpNetworkResponseHandler() =>
+        new()
         {
             ResponseMatcher = _ => true,
             ResponseTransformer = http =>
@@ -87,11 +83,9 @@ public class BaseTest
                 return http;
             }
         };
-    }
 
-    private NetworkRequestHandler SetUpNetworkRequestHandler()
-    {
-        return new NetworkRequestHandler
+    private NetworkRequestHandler SetUpNetworkRequestHandler() =>
+        new()
         {
             RequestMatcher = _ => true,
             RequestTransformer = http =>
@@ -100,7 +94,6 @@ public class BaseTest
                 return http;
             }
         };
-    }
 
     private void RecordRequests()
     {

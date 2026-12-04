@@ -1,24 +1,27 @@
 ﻿using NUnit.Framework;
-using OpenQA.Selenium;
-using OpenQA.Selenium.Interactions;
+using Sandwitch.Test.Client.Pages;
 
 namespace Sandwitch.Test.Client.Components;
 
 [TestFixture]
 public class BeachesTest : BaseTest
 {
+    private BeachesPage BeachesPage;
+
+    [SetUp]
+    public new void SetUp()
+    {
+        BeachesPage = new BeachesPage(Driver, Wait);
+    }
+
     [Test]
     public void Add()
     {
-        Wait.Until(d => d.FindElement(By.Id("nav-toggle"))).Click();
+        BeachesPage.NavigateToBeaches().ClickAddButton();
 
-        Wait.Until(d => d.FindElement(By.Id("nav-beaches"))).Click();
+        Assert.That(BeachesPage.IsAddModalDisplayed(), Is.True);
 
-        Wait.Until(d => d.FindElement(By.ClassName("add-button"))).Click();
-
-        Wait.Until(d => d.FindElement(By.Id("beach-add-modal")).Displayed);
-
-        new Actions(Driver).KeyDown(Keys.Escape).Perform();
+        BeachesPage.PressEscape();
 
         Assert.Pass();
     }
@@ -26,15 +29,11 @@ public class BeachesTest : BaseTest
     [Test]
     public void Edit()
     {
-        Wait.Until(d => d.FindElement(By.Id("nav-toggle"))).Click();
+        BeachesPage.NavigateToBeaches().ClickFirstTableCell();
 
-        Wait.Until(d => d.FindElement(By.Id("nav-beaches"))).Click();
+        Assert.That(BeachesPage.IsUpdateModalDisplayed(), Is.True);
 
-        Wait.Until(d => d.FindElements(By.TagName("td")).First()).Click();
-
-        Wait.Until(d => d.FindElement(By.Id("beach-update-modal")).Displayed);
-
-        new Actions(Driver).KeyDown(Keys.Escape).Perform();
+        BeachesPage.PressEscape();
 
         Assert.Pass();
     }

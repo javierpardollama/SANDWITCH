@@ -14,8 +14,8 @@ public static class CredentialProfile
     /// Transforms to Tuple
     /// </summary>
     /// <param name="request">Injected <see cref="HttpRequest" /></param>
-    /// <returns>Instance of <see cref="Tuple{string, string}" /></returns>
-    public static (string Name, string Password) ToTuple(this HttpRequest @request)
+    /// <returns>Instance of <see cref="Tuple{string, string, string}" /></returns>
+    public static (string Name, string Password, string Scheme) ToTuple(this HttpRequest @request)
     {
         if (!@request.Headers.TryGetValue("Authorization", out var @headerValue))
             throw new InvalidOperationException("Authorization header is missing.");
@@ -35,6 +35,6 @@ public static class CredentialProfile
         if (@parts is not [var @name, var @password])
             throw new InvalidOperationException("Invalid Basic Authentication credential format.");
 
-        return (@name, @password);
+        return (@name, @password, @request.Scheme);
     }
 }

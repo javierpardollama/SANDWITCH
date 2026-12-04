@@ -26,9 +26,9 @@ public class BasicAuthenticationHandler(
     /// <summary>
     /// Creates Authentication Ticket
     /// </summary>
-    /// <param name="credentials">Injected <see cref="Tuple{string, string}" /></param>
+    /// <param name="credentials">Injected <see cref="Tuple{string, string, string}" /></param>
     /// <returns>Instance of <see cref="AuthenticationTicket" /></returns>
-    private AuthenticationTicket CreateTicket((string Name, string Password) @credentials)
+    private AuthenticationTicket CreateTicket((string Name, string Password, string Scheme) @credentials)
     {
         List<Claim> @claims =
         [
@@ -51,7 +51,7 @@ public class BasicAuthenticationHandler(
     /// <returns>Instance of <see cref="AuthenticateResult" /></returns>
     protected override Task<AuthenticateResult> HandleAuthenticateAsync()
     {
-        (string Name, string Password) @credentials;
+        (string Name, string Password, string Scheme) @credentials;
 
         try
         {
@@ -62,7 +62,7 @@ public class BasicAuthenticationHandler(
             return Task.FromResult(AuthenticateResult.Fail(@exception));
         }
 
-        return credentialManager.CanAuthenticate(@credentials.Name, @credentials.Password, Request.Scheme)
+        return credentialManager.CanAuthenticate(@credentials.Name, @credentials.Password, @credentials.Scheme)
             ? Task.FromResult(AuthenticateResult.Success(CreateTicket(@credentials)))
             : Task.FromResult(AuthenticateResult.Fail("Invalid username or password."));
     }

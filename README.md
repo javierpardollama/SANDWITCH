@@ -42,3 +42,7 @@ If you are interested in reporting/fixing issues and contributing directly to th
 ## LICENSE
 
 [MIT](https://github.com/javierpardollama/SANDWITCH/blob/main/LICENSE)
+
+## ABOUT
+
+This project was created by a human developer working in close collaboration with GitHub's Copilot and Google's Gemini. The vision, direction, architecture decisions, and final curation were mine.

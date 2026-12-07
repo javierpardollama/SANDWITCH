@@ -28,10 +28,10 @@ public class FindAllFlagHandler : IRequestHandler<FindAllFlagQuery, IList<ViewCa
     /// <param name="request">Injected <see cref="FindAllFlagQuery"/></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken"/></param>
     /// <returns>Instance of <see cref="Task{IList{ViewCatalog}}"/></returns>
-    public async Task<IList<ViewCatalog>> Handle(FindAllFlagQuery request, CancellationToken cancellationToken)
+    public async Task<IList<ViewCatalog>> Handle(FindAllFlagQuery @request, CancellationToken @cancellationToken)
     {
-        var dtos = await Manager.FindAllFlag();
+        var @dtos = await Manager.FindAllFlag();
 
-        return [.. dtos.Select(x => x.ToViewModel())];
+        return [.. @dtos.Select(x => x.ToViewModel())];
     }
 }

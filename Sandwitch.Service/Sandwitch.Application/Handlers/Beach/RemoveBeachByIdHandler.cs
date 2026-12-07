@@ -26,8 +26,8 @@ public class RemoveBeachByIdHandler : IRequestHandler<RemoveBeachByIdCommand>
     /// <param name="request">Injected <see cref="RemoveBeachByIdCommand"/></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken"/></param>
     /// <returns>Instance of <see cref="Task"/></returns>
-    public async Task Handle(RemoveBeachByIdCommand request, CancellationToken cancellationToken)
+    public async Task Handle(RemoveBeachByIdCommand @request, CancellationToken @cancellationToken)
     {
-        await Manager.RemoveBeachById(request.Id);
+        await Manager.RemoveBeachById(@request.Id);
     }
 }

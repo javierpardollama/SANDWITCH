@@ -28,10 +28,10 @@ public class FindPaginatedFlagHandler : IRequestHandler<FindPaginatedFlagQuery, 
     /// <param name="request">Injected <see cref="FindPaginatedFlagQuery"/></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken"/></param>
     /// <returns>Instance of <see cref="Task{ViewPage{ViewFlag}}"/></returns>
-    public async Task<ViewPage<ViewFlag>> Handle(FindPaginatedFlagQuery request,
-        CancellationToken cancellationToken)
+    public async Task<ViewPage<ViewFlag>> Handle(FindPaginatedFlagQuery @request,
+        CancellationToken @cancellationToken)
     {
-        var @page = await Manager.FindPaginatedFlag(request.ViewModel.Index, request.ViewModel.Size);
+        var @page = await Manager.FindPaginatedFlag(@request.ViewModel.Index, @request.ViewModel.Size);
 
         return @page.ToPageViewModel();       
     }

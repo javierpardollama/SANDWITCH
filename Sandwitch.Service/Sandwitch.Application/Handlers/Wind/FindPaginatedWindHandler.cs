@@ -28,10 +28,10 @@ public class FindPaginatedWindHandler : IRequestHandler<FindPaginatedWindQuery, 
     /// <param name="request">Injected <see cref="FindPaginatedWindQuery"/></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken"/></param>
     /// <returns>Instance of <see cref="Task{ViewPage{ViewWind}}"/></returns>
-    public async Task<ViewPage<ViewWind>> Handle(FindPaginatedWindQuery request,
-        CancellationToken cancellationToken)
+    public async Task<ViewPage<ViewWind>> Handle(FindPaginatedWindQuery @request,
+        CancellationToken @cancellationToken)
     {
-        var page = await Manager.FindPaginatedWind(request.ViewModel.Index, request.ViewModel.Size);
+        var @page = await Manager.FindPaginatedWind(@request.ViewModel.Index, @request.ViewModel.Size);
 
         return @page.ToPageViewModel();
     }

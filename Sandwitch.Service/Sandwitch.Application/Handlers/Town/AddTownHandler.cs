@@ -29,16 +29,16 @@ public class AddTownHandler : IRequestHandler<AddTownCommand, ViewTown>
     /// <param name="request">Injected <see cref="AddTownCommand"/></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken"/></param>
     /// <returns>Instance of <see cref="Task{ViewTown}"/></returns>
-    public async Task<ViewTown> Handle(AddTownCommand request, CancellationToken cancellationToken)
+    public async Task<ViewTown> Handle(AddTownCommand @request, CancellationToken @cancellationToken)
     {
-        var @Town = new Entities.Town
+        var @town = new Entities.Town
         {
-            Name = request.ViewModel.Name,
-            ImageUri = request.ViewModel.ImageUri,    
-            StateId = request.ViewModel.StateId,
+            Name = @request.ViewModel.Name,
+            ImageUri = @request.ViewModel.ImageUri,    
+            StateId = @request.ViewModel.StateId,
         };
 
-        var @entity = await Manager.AddTown(@Town);
+        var @entity = await Manager.AddTown(@town);
 
         var @dto = await Manager.ReloadTownById(@entity.Id);
 

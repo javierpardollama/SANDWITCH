@@ -28,10 +28,10 @@ public class FindPaginatedTownHandler : IRequestHandler<FindPaginatedTownQuery, 
     /// <param name="request">Injected <see cref="FindPaginatedTownQuery"/></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken"/></param>
     /// <returns>Instance of <see cref="Task{ViewPage{ViewTown}}"/></returns>
-    public async Task<ViewPage<ViewTown>> Handle(FindPaginatedTownQuery request,
-        CancellationToken cancellationToken)
+    public async Task<ViewPage<ViewTown>> Handle(FindPaginatedTownQuery @request,
+        CancellationToken @cancellationToken)
     {
-        var @page = await Manager.FindPaginatedTown(request.ViewModel.Index, request.ViewModel.Size);
+        var @page = await Manager.FindPaginatedTown(@request.ViewModel.Index, @request.ViewModel.Size);
 
         return @page.ToPageViewModel();
     }

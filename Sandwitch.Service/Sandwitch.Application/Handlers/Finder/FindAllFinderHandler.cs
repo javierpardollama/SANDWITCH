@@ -28,10 +28,10 @@ public class FindAllFinderHandler : IRequestHandler<FindAllFinderQuery, IList<Vi
     /// <param name="request">Injected <see cref="FindAllFinderQuery"/></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken"/></param>
     /// <returns>Instance of <see cref="Task{IList{ViewFinder}}"/></returns>
-    public async Task<IList<ViewFinder>> Handle(FindAllFinderQuery request, CancellationToken cancellationToken)
+    public async Task<IList<ViewFinder>> Handle(FindAllFinderQuery @request, CancellationToken @cancellationToken)
     {
-        var dtos = await Manager.FindAllFinder();
+        var @dtos = await Manager.FindAllFinder();
 
-        return [.. dtos.Select(x => x.ToViewModel())];
+        return [.. @dtos.Select(x => x.ToViewModel())];
     }
 }

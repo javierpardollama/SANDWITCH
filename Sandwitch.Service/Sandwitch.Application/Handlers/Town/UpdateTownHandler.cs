@@ -18,7 +18,6 @@ public class UpdateTownHandler : IRequestHandler<UpdateTownCommand, ViewTown>
     ///  Initializes a new Instance of <see cref="UpdateTownHandler" />
     /// </summary>
     /// <param name="manager">Injected <see cref="ITownManager"/></param>
-    /// <param name="mapper">Injected <see cref="IMapper"/></param>
     public UpdateTownHandler(ITownManager manager)
     {
         Manager = manager;
@@ -30,17 +29,17 @@ public class UpdateTownHandler : IRequestHandler<UpdateTownCommand, ViewTown>
     /// <param name="request">Injected <see cref="UpdateTownCommand"/></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken"/></param>
     /// <returns>Instance of <see cref="Task{ViewTown}"/></returns>
-    public async Task<ViewTown> Handle(UpdateTownCommand request, CancellationToken cancellationToken)
+    public async Task<ViewTown> Handle(UpdateTownCommand @request, CancellationToken @cancellationToken)
     {
-        var @Town = new Entities.Town
+        var @town = new Entities.Town
         {
-            Id = request.ViewModel.Id,
-            Name = request.ViewModel.Name,
-            ImageUri = request.ViewModel.ImageUri,
-            StateId = request.ViewModel.Id,
+            Id = @request.ViewModel.Id,
+            Name = @request.ViewModel.Name,
+            ImageUri = @request.ViewModel.ImageUri,
+            StateId = @request.ViewModel.Id,
         };
 
-        var @entity = await Manager.UpdateTown(@Town);
+        var @entity = await Manager.UpdateTown(@town);
 
         var @dto = await Manager.ReloadTownById(@entity.Id);
 

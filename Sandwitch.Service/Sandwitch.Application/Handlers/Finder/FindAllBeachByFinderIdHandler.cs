@@ -28,11 +28,11 @@ public class FindAllBeachByFinderIdHandler : IRequestHandler<FindAllBeachByFinde
     /// <param name="request">Injected <see cref="FindAllBeachByFinderIdQuery"/></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken"/></param>
     /// <returns>Instance of <see cref="Task{IList{ViewBeach}}"/></returns>
-    public async Task<IList<ViewBeach>> Handle(FindAllBeachByFinderIdQuery request,
-        CancellationToken cancellationToken)
+    public async Task<IList<ViewBeach>> Handle(FindAllBeachByFinderIdQuery @request,
+        CancellationToken @cancellationToken)
     {
-        var dtos = await Manager.FindAllBeachByFinderId(request.ViewModel.Id, request.ViewModel.Group);
+        var @dtos = await Manager.FindAllBeachByFinderId(@request.ViewModel.Id, @request.ViewModel.Group);
 
-        return [.. dtos.Select(x => x.ToViewModel())];
+        return [.. @dtos.Select(x => x.ToViewModel())];
     }
 }

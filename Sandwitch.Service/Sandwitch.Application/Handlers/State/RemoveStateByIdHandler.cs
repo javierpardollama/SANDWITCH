@@ -26,8 +26,8 @@ public class RemoveStateByIdHandler : IRequestHandler<RemoveStateByIdCommand>
     /// <param name="request">Injected <see cref="RemoveStateByIdCommand"/></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken"/></param>
     /// <returns>Instance of <see cref="Task"/></returns>
-    public async Task Handle(RemoveStateByIdCommand request, CancellationToken cancellationToken)
+    public async Task Handle(RemoveStateByIdCommand @request, CancellationToken @cancellationToken)
     {
-        await Manager.RemoveStateById(request.Id);
+        await Manager.RemoveStateById(@request.Id);
     }
 }

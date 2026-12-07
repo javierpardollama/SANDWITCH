@@ -26,8 +26,8 @@ public class RemoveTownByIdHandler : IRequestHandler<RemoveTownByIdCommand>
     /// <param name="request">Injected <see cref="RemoveTownByIdCommand"/></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken"/></param>
     /// <returns>Instance of <see cref="Task"/></returns>
-    public async Task Handle(RemoveTownByIdCommand request, CancellationToken cancellationToken)
+    public async Task Handle(RemoveTownByIdCommand @request, CancellationToken @cancellationToken)
     {
-        await Manager.RemoveTownById(request.Id);
+        await Manager.RemoveTownById(@request.Id);
     }
 }

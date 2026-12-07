@@ -28,10 +28,10 @@ public class FindAllWindHandler : IRequestHandler<FindAllWindQuery, IList<ViewCa
     /// <param name="request">Injected <see cref="FindAllWindQuery"/></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken"/></param>
     /// <returns>Instance of <see cref="Task{IList{ViewWind}}"/></returns>
-    public async Task<IList<ViewCatalog>> Handle(FindAllWindQuery request, CancellationToken cancellationToken)
+    public async Task<IList<ViewCatalog>> Handle(FindAllWindQuery @request, CancellationToken @cancellationToken)
     {
-        var dtos = await Manager.FindAllWind();
+        var @dtos = await Manager.FindAllWind();
 
-        return [.. dtos.Select(x => x.ToViewModel())];
+        return [.. @dtos.Select(x => x.ToViewModel())];
     }
 }

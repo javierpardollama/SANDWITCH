@@ -28,11 +28,11 @@ public class FindAllHistoricByWindIdHandler : IRequestHandler<FindAllHistoricByF
     /// <param name="request">Injected <see cref="FindAllHistoricByFlagIdQuery"/></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken"/></param>
     /// <returns>Instance of <see cref="Task{IList{ViewHistoric}}"/></returns>
-    public async Task<IList<ViewHistoric>> Handle(FindAllHistoricByFlagIdQuery request,
-        CancellationToken cancellationToken)
+    public async Task<IList<ViewHistoric>> Handle(FindAllHistoricByFlagIdQuery @request,
+        CancellationToken @cancellationToken)
     {
-        var dtos = await Manager.FindAllHistoricByWindId(request.Id);
+        var @dtos = await Manager.FindAllHistoricByWindId(@request.Id);
 
-        return [.. dtos.Select(x => x.ToViewModel())];
+        return [.. @dtos.Select(x => x.ToViewModel())];
     }
 }

@@ -29,22 +29,22 @@ public class AddHistoricHandler : IRequestHandler<AddHistoricCommand, ViewHistor
     /// <param name="request">Injected <see cref="AddHistoricCommand"/></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken"/></param>
     /// <returns>Instance of <see cref="Task{ViewHistoric}"/></returns>
-    public async Task<ViewHistoric> Handle(AddHistoricCommand request, CancellationToken cancellationToken)
+    public async Task<ViewHistoric> Handle(AddHistoricCommand @request, CancellationToken @cancellationToken)
     {
-        var @Historic = new Entities.Historic()
+        var @historic = new Entities.Historic()
         {
-            BeachId = request.ViewModel.BeachId,
-            FlagId = request.ViewModel.FlagId,
-            WindId = request.ViewModel.WindId,
-            Speed = request.ViewModel.Speed,
-            LowSeaDawn = request.ViewModel.LowSeaDawn,
-            LowSeaSunset = request.ViewModel.LowSeaSunset,
-            HighSeaDawn = request.ViewModel.HighSeaDawn,
-            HighSeaSunset = request.ViewModel.HighSeaSunset,
-            Temperature = request.ViewModel.Temperature
+            BeachId = @request.ViewModel.BeachId,
+            FlagId = @request.ViewModel.FlagId,
+            WindId = @request.ViewModel.WindId,
+            Speed = @request.ViewModel.Speed,
+            LowSeaDawn = @request.ViewModel.LowSeaDawn,
+            LowSeaSunset = @request.ViewModel.LowSeaSunset,
+            HighSeaDawn = @request.ViewModel.HighSeaDawn,
+            HighSeaSunset = @request.ViewModel.HighSeaSunset,
+            Temperature = @request.ViewModel.Temperature
         };
 
-        var @entity = await Manager.AddHistoric(@Historic);
+        var @entity = await Manager.AddHistoric(@historic);
 
         var @dto = await Manager.ReloadHistoricById(@entity.Id);
 

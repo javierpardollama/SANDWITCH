@@ -28,10 +28,10 @@ public class FindAllBeachHandler : IRequestHandler<FindAllBeachQuery, IList<View
     /// <param name="request">Injected <see cref="FindAllBeachQuery"/></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken"/></param>
     /// <returns>Instance of <see cref="Task{IList{ViewCatalog}}"/></returns>
-    public async Task<IList<ViewCatalog>> Handle(FindAllBeachQuery request, CancellationToken cancellationToken)
+    public async Task<IList<ViewCatalog>> Handle(FindAllBeachQuery @request, CancellationToken @cancellationToken)
     {
-        var dtos = await Manager.FindAllBeach();       
+        var @dtos = await Manager.FindAllBeach();       
 
-        return [.. dtos.Select(x => x.ToViewModel())];
+        return [.. @dtos.Select(x => x.ToViewModel())];
     }
 }

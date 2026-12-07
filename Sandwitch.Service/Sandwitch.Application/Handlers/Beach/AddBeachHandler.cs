@@ -29,24 +29,24 @@ public class AddBeachHandler : IRequestHandler<AddBeachCommand, ViewBeach>
     /// <param name="request">Injected <see cref="AddBeachCommand"/></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken"/></param>
     /// <returns>Instance of <see cref="Task{ViewBeach}"/></returns>
-    public async Task<ViewBeach> Handle(AddBeachCommand request, CancellationToken cancellationToken)
+    public async Task<ViewBeach> Handle(AddBeachCommand @request, CancellationToken @cancellationToken)
     {
         Entities.Beach @entity = new()
         {
-            Name = request.ViewModel.Name.Trim(),
+            Name = @request.ViewModel.Name.Trim(),
             BeachTowns = [],
             Historics = []
         };
 
-        var @Beach = await Manager.AddBeach(@entity);
+        var @beach = await Manager.AddBeach(@entity);
 
-        var Townes = await Manager.FindAllTownByIds(request.ViewModel.TownsId);
+        var @towns = await Manager.FindAllTownByIds(request.ViewModel.TownsId);
 
-        await Manager.AddBeachTown(Townes, @Beach);
+        await Manager.AddBeachTown(@towns, @beach);
 
-        await Manager.AddHistoric(@Beach);
+        await Manager.AddHistoric(@beach);
 
-        var @dto = await Manager.ReloadBeachById(@Beach.Id);
+        var @dto = await Manager.ReloadBeachById(@beach.Id);
 
         return @dto.ToViewModel();       
     }

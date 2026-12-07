@@ -17,20 +17,20 @@ public class ProblemDetailsExceptionHandler(IProblemDetailsService problemDetail
     /// <param name="exception">Injected <see cref="Exception" /></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken" /></param>
     /// <returns>Instance of <see cref="ValueTask{bool}" /></returns>
-    public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception,
-        CancellationToken cancellationToken)
+    public async ValueTask<bool> TryHandleAsync(HttpContext @httpContext, Exception @exception,
+        CancellationToken @cancellationToken)
     {
         return await problemDetailsService.TryWriteAsync(new ProblemDetailsContext
         {
-            HttpContext = httpContext,
+            HttpContext = @httpContext,
             ProblemDetails =
             {
                 Title = nameof(Exception),
-                Detail = exception.Message,
-                Type = exception.GetType().Name,
-                Status = ExceptionProfile.ToCode(exception),
+                Detail = @exception.Message,
+                Type = @exception.GetType().Name,
+                Status = ExceptionProfile.ToCode(@exception),
             },
-            Exception = exception,
+            Exception = @exception,
 
         });
     }

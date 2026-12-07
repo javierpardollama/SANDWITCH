@@ -28,10 +28,10 @@ public class FindPaginatedStateHandler : IRequestHandler<FindPaginatedStateQuery
     /// <param name="request">Injected <see cref="FindPaginatedStateQuery"/></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken"/></param>
     /// <returns>Instance of <see cref="Task{ViewPage{ViewState}}"/></returns>
-    public async Task<ViewPage<ViewState>> Handle(FindPaginatedStateQuery request,
-        CancellationToken cancellationToken)
+    public async Task<ViewPage<ViewState>> Handle(FindPaginatedStateQuery @request,
+        CancellationToken @cancellationToken)
     {
-        var @page = await Manager.FindPaginatedState(request.ViewModel.Index, request.ViewModel.Size);
+        var @page = await Manager.FindPaginatedState(@request.ViewModel.Index, @request.ViewModel.Size);
 
         return @page.ToPageViewModel();
     }

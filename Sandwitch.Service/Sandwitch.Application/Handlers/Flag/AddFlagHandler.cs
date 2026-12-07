@@ -29,15 +29,15 @@ public class AddFlagHandler : IRequestHandler<AddFlagCommand, ViewFlag>
     /// <param name="request">Injected <see cref="AddFlagCommand"/></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken"/></param>
     /// <returns>Instance of <see cref="Task{ViewFlag}"/></returns>
-    public async Task<ViewFlag> Handle(AddFlagCommand request, CancellationToken cancellationToken)
+    public async Task<ViewFlag> Handle(AddFlagCommand @request, CancellationToken @cancellationToken)
     {
-        var @Flag = new Entities.Flag
+        var @flag = new Entities.Flag
         {
-            Name = request.ViewModel.Name,
-            ImageUri = request.ViewModel.ImageUri,
+            Name = @request.ViewModel.Name,
+            ImageUri = @request.ViewModel.ImageUri,
         };
 
-        var @entity = await Manager.AddFlag(@Flag);
+        var @entity = await Manager.AddFlag(@flag);
 
         var @dto = await Manager.ReloadFlagById(@entity.Id);
 

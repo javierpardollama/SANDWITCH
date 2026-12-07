@@ -17,7 +17,6 @@ public class FindAllTownHandler : IRequestHandler<FindAllTownQuery, IList<ViewCa
     ///  Initializes a new Instance of <see cref="FindAllTownHandler" />
     /// </summary>
     /// <param name="manager">Injected <see cref="ITownManager"/></param>
-    /// <param name="mapper">Injected <see cref="IMapper"/></param>
     public FindAllTownHandler(ITownManager manager)
     {
         Manager = manager;
@@ -29,10 +28,10 @@ public class FindAllTownHandler : IRequestHandler<FindAllTownQuery, IList<ViewCa
     /// <param name="request">Injected <see cref="FindAllTownQuery"/></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken"/></param>
     /// <returns>Instance of <see cref="Task{IList{ViewTown}}"/></returns>
-    public async Task<IList<ViewCatalog>> Handle(FindAllTownQuery request, CancellationToken cancellationToken)
+    public async Task<IList<ViewCatalog>> Handle(FindAllTownQuery @request, CancellationToken @cancellationToken)
     {
-        var dtos = await Manager.FindAllTown();
+        var @dtos = await Manager.FindAllTown();
 
-        return [.. dtos.Select(x => x.ToViewModel())];
+        return [.. @dtos.Select(x => x.ToViewModel())];
     }
 }

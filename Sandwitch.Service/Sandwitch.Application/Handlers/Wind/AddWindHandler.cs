@@ -30,15 +30,15 @@ public class AddWindHandler : IRequestHandler<AddWindCommand, ViewWind>
     /// <param name="request">Injected <see cref="AddWindCommand"/></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken"/></param>
     /// <returns>Instance of <see cref="Task{ViewWind}"/></returns>
-    public async Task<ViewWind> Handle(AddWindCommand request, CancellationToken cancellationToken)
+    public async Task<ViewWind> Handle(AddWindCommand @request, CancellationToken @cancellationToken)
     {
-        var @Wind = new Entities.Wind
+        var @wind = new Entities.Wind
         {
-            Name = request.ViewModel.Name,
-            ImageUri = request.ViewModel.ImageUri,
+            Name = @request.ViewModel.Name,
+            ImageUri = @request.ViewModel.ImageUri,
         };
 
-        var @entity = await Manager.AddWind(Wind);
+        var @entity = await Manager.AddWind(@wind);
 
         var @dto = await Manager.ReloadWindById(@entity.Id);
 

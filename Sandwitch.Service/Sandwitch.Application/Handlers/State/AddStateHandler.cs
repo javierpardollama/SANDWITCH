@@ -29,15 +29,15 @@ public class AddStateHandler : IRequestHandler<AddStateCommand, ViewState>
     /// <param name="request">Injected <see cref="AddStateCommand"/></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken"/></param>
     /// <returns>Instance of <see cref="Task{ViewState}"/></returns>
-    public async Task<ViewState> Handle(AddStateCommand request, CancellationToken cancellationToken)
+    public async Task<ViewState> Handle(AddStateCommand @request, CancellationToken @cancellationToken)
     {
-        var @State = new Entities.State
+        var @state = new Entities.State
         {
-            Name = request.ViewModel.Name,
-            ImageUri = request.ViewModel.ImageUri,
+            Name = @request.ViewModel.Name,
+            ImageUri = @request.ViewModel.ImageUri,
         };
 
-        var @entity = await Manager.AddState(State);
+        var @entity = await Manager.AddState(@state);
 
         var @dto = await Manager.ReloadStateById(@entity.Id);
 

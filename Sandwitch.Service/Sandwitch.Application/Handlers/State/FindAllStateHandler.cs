@@ -28,10 +28,10 @@ public class FindAllStateHandler : IRequestHandler<FindAllStateQuery, IList<View
     /// <param name="request">Injected <see cref="FindAllStateQuery"/></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken"/></param>
     /// <returns>Instance of <see cref="Task{List{ViewCatalog}}"/></returns>
-    public async Task<IList<ViewCatalog>> Handle(FindAllStateQuery request, CancellationToken cancellationToken)
+    public async Task<IList<ViewCatalog>> Handle(FindAllStateQuery @request, CancellationToken @cancellationToken)
     {
-        var dtos = await Manager.FindAllState();
+        var @dtos = await Manager.FindAllState();
 
-        return [.. dtos.Select(x => x.ToViewModel())];
+        return [.. @dtos.Select(x => x.ToViewModel())];
     }
 }

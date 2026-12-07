@@ -18,7 +18,6 @@ public class UpdateStateHandler : IRequestHandler<UpdateStateCommand, ViewState>
     ///  Initializes a new Instance of <see cref="UpdateStateHandler" />
     /// </summary>
     /// <param name="manager">Injected <see cref="IStateManager"/></param>
-    /// <param name="mapper">Injected <see cref="IMapper"/></param>
     public UpdateStateHandler(IStateManager manager)
     {
         Manager = manager;
@@ -30,16 +29,16 @@ public class UpdateStateHandler : IRequestHandler<UpdateStateCommand, ViewState>
     /// <param name="request">Injected <see cref="UpdateStateCommand"/></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken"/></param>
     /// <returns>Instance of <see cref="Task{ViewState}"/></returns>
-    public async Task<ViewState> Handle(UpdateStateCommand request, CancellationToken cancellationToken)
+    public async Task<ViewState> Handle(UpdateStateCommand @request, CancellationToken @cancellationToken)
     {
-        var @State = new Entities.State
+        var @state = new Entities.State
         {
-            Id = request.ViewModel.Id,
-            Name = request.ViewModel.Name,
-            ImageUri = request.ViewModel.ImageUri,
+            Id = @request.ViewModel.Id,
+            Name = @request.ViewModel.Name,
+            ImageUri = @request.ViewModel.ImageUri,
         };
 
-        var @entity = await Manager.UpdateState(@State);
+        var @entity = await Manager.UpdateState(@state);
 
         var @dto = await Manager.ReloadStateById(@entity.Id);
 

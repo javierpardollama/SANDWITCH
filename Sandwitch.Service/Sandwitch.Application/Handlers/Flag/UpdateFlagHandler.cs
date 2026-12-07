@@ -29,16 +29,16 @@ public class UpdateFlagHandler : IRequestHandler<UpdateFlagCommand, ViewFlag>
     /// <param name="request">Injected <see cref="UpdateFlagCommand"/></param>
     /// <param name="cancellationToken">Injected <see cref="CancellationToken"/></param>
     /// <returns>Instance of <see cref="Task{ViewFlag}"/></returns>
-    public async Task<ViewFlag> Handle(UpdateFlagCommand request, CancellationToken cancellationToken)
+    public async Task<ViewFlag> Handle(UpdateFlagCommand @request, CancellationToken @cancellationToken)
     {
-        var @Flag = new Entities.Flag
+        var @flag = new Entities.Flag
         {
             Id = request.ViewModel.Id,
             Name = request.ViewModel.Name,
             ImageUri = request.ViewModel.ImageUri,
         };
 
-        var @entity = await Manager.UpdateFlag(@Flag);
+        var @entity = await Manager.UpdateFlag(@flag);
 
         var @dto = await Manager.ReloadFlagById(@entity.Id);
 

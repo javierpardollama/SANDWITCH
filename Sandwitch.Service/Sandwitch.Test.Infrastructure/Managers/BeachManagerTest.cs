@@ -60,7 +60,7 @@ public class BeachManagerTest : BaseManagerTest
     /// </summary>
     private void SetUpLogger()
     {
-        var loggerFactory = LoggerFactory.Create(builder =>
+        var @loggerfactory = LoggerFactory.Create(builder =>
         {
             builder
                 .AddFilter("Default", LogLevel.Information)
@@ -68,7 +68,7 @@ public class BeachManagerTest : BaseManagerTest
                 .AddFilter("System", LogLevel.Warning);
         });
 
-        Logger = loggerFactory.CreateLogger<BeachManager>();
+        Logger = @loggerfactory.CreateLogger<BeachManager>();
     }
 
     /// <summary>
@@ -216,7 +216,7 @@ public class BeachManagerTest : BaseManagerTest
             Name = "Gorrondatxe",
         };
 
-        await BeachManager.AddHistoric(entity);
+        await BeachManager.AddHistoric(@entity);
 
         Assert.Pass();
     }

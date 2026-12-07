@@ -23,13 +23,13 @@ public class BeachManager(
     /// <summary>
     ///     Adds Beach
     /// </summary>
-    /// <param name="@entity">Injected <see cref="Beach" /></param>
+    /// <param name="entity">Injected <see cref="Beach" /></param>
     /// <returns>Instance of <see cref="Task{ViewBeach}" /></returns>
     public async Task<Beach> AddBeach(Beach @entity)
     {
         await CheckName(@entity.Name);
 
-        Beach Beach = new()
+        Beach @beach = new()
         {
             Name = @entity.Name.Trim(),
             BeachTowns = [],
@@ -38,7 +38,7 @@ public class BeachManager(
 
         try
         {
-            await Context.Beach.AddAsync(Beach);
+            await Context.Beach.AddAsync(@beach);
 
             await Context.SaveChangesAsync();
         }
@@ -48,43 +48,43 @@ public class BeachManager(
         }
 
         // Log
-        var logData = nameof(Beach)
+        var @logdata = nameof(Beach)
                       + " with Id "
-                      + Beach.Id
+                      + @beach.Id
                       + " was added at "
                       + DateTime.Now.ToShortTimeString();
 
-        logger.LogInformation(logData);
+        logger.LogInformation(@logdata);
 
-        return Beach;
+        return @beach;
     }
 
     /// <summary>
     ///     Adds Beach Town
     /// </summary>
-    /// <param name="Townes">Injected <see cref="List{Town}" /></param>
+    /// <param name="towns">Injected <see cref="List{Town}" /></param>
     /// <param name="entity">Injected <see cref="Beach" /></param>
     /// <returns>Instance of <see cref="Task" /></returns>
-    public async Task AddBeachTown(List<Town> @Townes, Beach @entity)
+    public async Task AddBeachTown(List<Town> @towns, Beach @entity)
     {
-        var @BeachTownes = @Townes.Select(@Town => new BeachTown()
+        var @beachtowns = @towns.Select(@town => new BeachTown()
         {
             Beach = @entity,
-            Town = @Town
+            Town = @town
         }).ToList();
 
-        await Context.BeachTown.AddRangeAsync(@BeachTownes);
+        await Context.BeachTown.AddRangeAsync(@beachtowns);
 
         await Context.SaveChangesAsync();
 
         // Log
-        string @logData = nameof(BeachTown)
+        string @logdata = nameof(BeachTown)
                           + "s with Ids "
-                          + string.Join(",", @BeachTownes.Select(x => x.Id))
+                          + string.Join(",", @beachtowns.Select(x => x.Id))
                           + " were added at "
                           + DateTime.UtcNow.ToShortTimeString();
 
-        @logger.LogInformation(@logData);
+        @logger.LogInformation(@logdata);
     }
 
     /// <summary>
@@ -94,7 +94,7 @@ public class BeachManager(
     /// <returns>Instance of <see cref="Task" /></returns>
     public async Task AddHistoric(Beach @entity)
     {
-        Historic @Historic = new()
+        Historic @historic = new()
         {
             Beach = @entity,
             Flag = await FindFlagById((int)FlagIdentifiers.Amarilla),
@@ -107,18 +107,18 @@ public class BeachManager(
             Speed = 0
         };
 
-        await Context.Historic.AddAsync(@Historic);
+        await Context.Historic.AddAsync(@historic);
 
         await Context.SaveChangesAsync();
 
         // Log
-        string @logData = nameof(Historic)
+        string @logdata = nameof(Historic)
                           + "s with Id "
-                          + @Historic.Id
+                          + @historic.Id
                           + " were added at "
                           + DateTime.UtcNow.ToShortTimeString();
 
-        @logger.LogInformation(@logData);
+        @logger.LogInformation(@logdata);
     }
 
     /// <summary>
@@ -129,8 +129,8 @@ public class BeachManager(
     public async Task<List<Town>> FindAllTownByIds(ICollection<int> @ids)
     {
         var @tasks = @ids.Select(@id => FindTownById(@id));
-        var @Townes = await Task.WhenAll(tasks);
-        return [.. @Townes];
+        var @towns = await Task.WhenAll(tasks);
+        return [.. @towns];
     }
 
     /// <summary>
@@ -139,14 +139,14 @@ public class BeachManager(
     /// <returns>Instance of <see cref="Task{IList{CatalogDto}}" /></returns>
     public async Task<IList<CatalogDto>> FindAllBeach()
     {
-        IList<CatalogDto> @Beaches = await Context.Beach
+        IList<CatalogDto> @beaches = await Context.Beach
             .TagWith("FindAllBeach")
             .AsNoTracking()
             .AsSplitQuery()
             .Select(x => x.ToCatalog())
             .ToListAsync();
 
-        return @Beaches;
+        return @beaches;
     }
 
     /// <summary>
@@ -189,7 +189,7 @@ public class BeachManager(
     /// <returns>Instance of <see cref="Task{IList{HistoricDto}}" /></returns>
     public async Task<IList<HistoricDto>> FindAllHistoricByBeachId(int @id)
     {
-        IList<HistoricDto> @Historics = await Context.Historic
+        IList<HistoricDto> @historics = await Context.Historic
             .TagWith("FindAllHistoricByBeachId")
             .AsNoTracking()
             .AsSplitQuery()
@@ -200,7 +200,7 @@ public class BeachManager(
             .Select(x => x.ToDto())
             .ToListAsync();
 
-        return @Historics;
+        return @historics;
     }
 
     /// <summary>
@@ -210,7 +210,7 @@ public class BeachManager(
     /// <returns>Instance of <see cref="Task{Beach}" /></returns>
     public async Task<Beach> FindBeachById(int @id)
     {
-        Beach @Beach = await Context.Beach
+        Beach @beach = await Context.Beach
             .TagWith("FindBeachById")
             .AsQueryable()
             .AsSplitQuery()
@@ -219,16 +219,16 @@ public class BeachManager(
             .Where(x => x.Id == @id)
             .FirstOrDefaultAsync();
 
-        if (@Beach == null)
+        if (@beach == null)
         {
             // Log
-            var logData = nameof(Beach)
+            var @logdata = nameof(Beach)
                           + " with Id "
                           + id
                           + " was not found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(Beach)
                                        + " with Id "
@@ -236,7 +236,7 @@ public class BeachManager(
                                        + " does not exist");
         }
 
-        return @Beach;
+        return @beach;
     }
 
     /// <summary>
@@ -246,21 +246,21 @@ public class BeachManager(
     /// <returns>Instance of <see cref="Task{Town}" /></returns>
     public async Task<Town> FindTownById(int @id)
     {
-        Town @Town = await Context.Town
+        Town @town = await Context.Town
             .TagWith("FindTownById")
             .Where(x => x.Id == @id)
             .FirstOrDefaultAsync();
 
-        if (@Town == null)
+        if (@town == null)
         {
             // Log
-            var logData = nameof(Town)
+            var @logdata = nameof(Town)
                           + " with Id "
                           + @id
                           + " was not found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(Town)
                                        + " with Id "
@@ -268,7 +268,7 @@ public class BeachManager(
                                        + " does not exist");
         }
 
-        return @Town;
+        return @town;
     }
 
     /// <summary>
@@ -278,21 +278,21 @@ public class BeachManager(
     /// <returns>Instance of <see cref="Task{Flag}" /></returns>
     public async Task<Flag> FindFlagById(int @id)
     {
-        Flag @Flag = await Context.Flag
+        Flag @flag = await Context.Flag
             .TagWith("FindFlagById")
             .Where(x => x.Id == @id)
             .FirstOrDefaultAsync();
 
-        if (@Flag == null)
+        if (@flag == null)
         {
             // Log
-            var logData = nameof(Flag)
+            var @logdata = nameof(Flag)
                           + " with Id "
                           + @id
                           + " was not found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(Flag)
                                        + " with Id "
@@ -300,7 +300,7 @@ public class BeachManager(
                                        + " does not exist");
         }
 
-        return @Flag;
+        return @flag;
     }
 
     /// <summary>
@@ -312,20 +312,20 @@ public class BeachManager(
     {
         try
         {
-            Beach @Beach = await FindBeachById(@id);
+            Beach @beach = await FindBeachById(@id);
 
-            Context.Beach.Remove(@Beach);
+            Context.Beach.Remove(@beach);
 
             await Context.SaveChangesAsync();
 
             // Log
-            var logData = nameof(Beach)
+            var @logdata = nameof(Beach)
                           + " with Id"
-                          + @Beach.Id
+                          + @beach.Id
                           + " was removed at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogInformation(logData);
+            logger.LogInformation(@logdata);
         }
         catch (DbUpdateConcurrencyException)
         {
@@ -342,14 +342,14 @@ public class BeachManager(
     {
         await CheckName(@entity.Id, @entity.Name);
 
-        Beach @Beach = await FindBeachById(@entity.Id);
-        @Beach.Name = @entity.Name.Trim();
-        @Beach.BeachTowns = [];
-        @Beach.Historics = [];
+        Beach @beach = await FindBeachById(@entity.Id);
+        @beach.Name = @entity.Name.Trim();
+        @beach.BeachTowns = [];
+        @beach.Historics = [];
 
         try
         {
-            Context.Beach.Update(@Beach);
+            Context.Beach.Update(@beach);
 
             await Context.SaveChangesAsync();
         }
@@ -359,15 +359,15 @@ public class BeachManager(
         }
 
         // Log
-        var logData = nameof(Beach)
+        var @logdata = nameof(Beach)
                       + " with Id"
                       + @entity.Id
                       + " was modified at "
                       + DateTime.Now.ToShortTimeString();
 
-        logger.LogInformation(logData);
+        logger.LogInformation(@logdata);
 
-        return @Beach;
+        return @beach;
     }
 
     /// <summary>
@@ -387,13 +387,13 @@ public class BeachManager(
         if (@found)
         {
             // Log
-            var logData = nameof(Beach)
+            var @logdata = nameof(Beach)
                           + " with Name "
                           + @name
                           + " was already found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(Beach)
                                        + " with Name "
@@ -401,7 +401,7 @@ public class BeachManager(
                                        + " already exists");
         }
 
-        return @found;
+        return false;
     }
 
     /// <summary>
@@ -419,16 +419,16 @@ public class BeachManager(
             .Where(x => x.Name == @name.Trim() && x.Id != @id)
             .AnyAsync();
 
-        if (found)
+        if (@found)
         {
             // Log
-            var logData = nameof(Beach)
+            var @logdata = nameof(Beach)
                           + " with Name "
                           + @name
                           + " was already found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(Beach)
                                        + " with Name "
@@ -436,7 +436,7 @@ public class BeachManager(
                                        + " already exists");
         }
 
-        return @found;
+        return false;
     }
 
     /// <summary>
@@ -446,21 +446,21 @@ public class BeachManager(
     /// <returns>Instance of <see cref="Task{Wind}" /></returns>
     public async Task<Wind> FindWindById(int @id)
     {
-        Wind @Wind = await Context.Wind
+        Wind @wind = await Context.Wind
             .TagWith("FindWindById")
             .Where(x => x.Id == @id)
             .FirstOrDefaultAsync();
 
-        if (@Wind == null)
+        if (@wind == null)
         {
             // Log
-            var logData = nameof(Wind)
+            var @logdata = nameof(Wind)
                           + " with Id "
                           + id
                           + " was not found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(Wind)
                                        + " with Id "
@@ -468,7 +468,7 @@ public class BeachManager(
                                        + " does not exist");
         }
 
-        return @Wind;
+        return @wind;
     }
 
     /// <summary>
@@ -493,13 +493,13 @@ public class BeachManager(
         if (@dto is null)
         {
             // Log
-            var logData = nameof(Beach)
+            var @logdata = nameof(Beach)
                           + " with Id "
                           + id
                           + " was not found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(Beach)
                                        + " with Id "

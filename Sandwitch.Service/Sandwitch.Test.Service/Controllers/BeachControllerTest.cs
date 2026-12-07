@@ -40,9 +40,9 @@ public class BeachControllerTest
     [Test]
     public async Task FindAllBeach()
     {
-        var response = await Client.GetAsync("all");
-        response.EnsureSuccessStatusCode();
-        var Beaches = await response.Content.ReadFromJsonAsync<List<ViewCatalog>>();
+        var @response = await Client.GetAsync("all");
+        @response.EnsureSuccessStatusCode();
+        var @beaches = await response.Content.ReadFromJsonAsync<List<ViewCatalog>>();
 
         Assert.Pass();
     }
@@ -50,9 +50,9 @@ public class BeachControllerTest
     [Test]
     public async Task FindAllHistoricByBeachId()
     {
-        var response = await Client.GetAsync(string.Concat("all/historic/", 1));
-        response.EnsureSuccessStatusCode();
-        var Historics = await response.Content.ReadFromJsonAsync<List<ViewHistoric>>();
+        var @response = await Client.GetAsync(string.Concat("all/historic/", 1));
+        @response.EnsureSuccessStatusCode();
+        var @historics = await response.Content.ReadFromJsonAsync<List<ViewHistoric>>();
 
         Assert.Pass();
     }
@@ -60,11 +60,11 @@ public class BeachControllerTest
     [Test]
     public async Task FindPaginatedBeach()
     {
-        var content = JsonContent.Create(new FilterPage { Index = 0, Size = 20 });
+        var @content = JsonContent.Create(new FilterPage { Index = 0, Size = 20 });
 
-        var response = await Client.PostAsync("page", content);
-        response.EnsureSuccessStatusCode();
-        var Beaches = await response.Content.ReadFromJsonAsync<ViewPage<ViewBeach>>();
+        var @response = await Client.PostAsync("page", @content);
+        @response.EnsureSuccessStatusCode();
+        var @beaches = await @response.Content.ReadFromJsonAsync<ViewPage<ViewBeach>>();
 
         Assert.Pass();
     }

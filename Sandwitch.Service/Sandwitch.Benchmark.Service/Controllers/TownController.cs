@@ -17,11 +17,11 @@ public class TownController
             new AuthenticationHeaderValue("Basic",
                 Convert.ToBase64String(Encoding.UTF8.GetBytes("Ariel" + ":" + "T/R4J6eyvNG<6ne!")));
 
-        var response = await Client.GetAsync("all");
-        response.EnsureSuccessStatusCode();
-        var Townes = await response.Content.ReadFromJsonAsync<List<ViewCatalog>>();
+        var @response = await Client.GetAsync("all");
+        @response.EnsureSuccessStatusCode();
+        var @towns = await @response.Content.ReadFromJsonAsync<List<ViewCatalog>>();
 
-        return Townes;
+        return @towns;
     }
 
     [Benchmark]
@@ -31,12 +31,12 @@ public class TownController
             new AuthenticationHeaderValue("Basic",
                 Convert.ToBase64String(Encoding.UTF8.GetBytes("Ariel" + ":" + "T/R4J6eyvNG<6ne!")));
 
-        var content = JsonContent.Create(new FilterPage { Index = 0, Size = 20 });
+        var @content = JsonContent.Create(new FilterPage { Index = 0, Size = 20 });
 
-        var response = await Client.PostAsync("page", content);
-        response.EnsureSuccessStatusCode();
-        var Townes = await response.Content.ReadFromJsonAsync<ViewPage<ViewTown>>();
+        var @response = await Client.PostAsync("page", @content);
+        @response.EnsureSuccessStatusCode();
+        var @towns = await @response.Content.ReadFromJsonAsync<ViewPage<ViewTown>>();
 
-        return Townes;
+        return @towns;
     }
 }

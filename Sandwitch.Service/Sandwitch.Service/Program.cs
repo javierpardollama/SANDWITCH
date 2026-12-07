@@ -6,8 +6,8 @@ var @builder = WebApplication.CreateBuilder(args);
 
 @builder.Configuration.AddEnvironmentVariables();
 
-var @apiSettings = @builder.InstallApiSetttings();
-var @rateSettings = @builder.InstallRateLimitSettings();
+var @apisettings = @builder.InstallApiSetttings();
+var @ratesettings = @builder.InstallRateLimitSettings();
 
 @builder.Services.InstallEntityFramework(@builder.Configuration);
 
@@ -26,11 +26,11 @@ var @rateSettings = @builder.InstallRateLimitSettings();
 @builder.Services.AddResponseCaching();
 
 // Add customized Authentication to the services' container.
-@builder.Services.InstallIdentification(apiSettings);
-@builder.Services.InstallCors(apiSettings);
+@builder.Services.InstallIdentification(@apisettings);
+@builder.Services.InstallCors(@apisettings);
 
 @builder.Services.InstallProblemDetails();
-@builder.Services.InstallRateLimiter(@rateSettings);
+@builder.Services.InstallRateLimiter(@ratesettings);
 
 @builder.InstallAspireServices();
 

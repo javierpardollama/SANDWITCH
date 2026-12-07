@@ -59,7 +59,7 @@ public class HistoricManagerTest : BaseManagerTest
     /// </summary>
     private void SetUpLogger()
     {
-        var loggerFactory = LoggerFactory.Create(builder =>
+        var @loggerfactory = LoggerFactory.Create(builder =>
         {
             builder
                 .AddFilter("Default", LogLevel.Information)
@@ -67,7 +67,7 @@ public class HistoricManagerTest : BaseManagerTest
                 .AddFilter("System", LogLevel.Warning);
         });
 
-        Logger = loggerFactory.CreateLogger<HistoricManager>();
+        Logger = @loggerfactory.CreateLogger<HistoricManager>();
     }
 
     /// <summary>
@@ -113,7 +113,7 @@ public class HistoricManagerTest : BaseManagerTest
     [Test]
     public async Task AddHistoric()
     {
-        Historic entity = new()
+        Historic @entity = new()
         {
             FlagId = 1,
             WindId = 1,
@@ -126,7 +126,7 @@ public class HistoricManagerTest : BaseManagerTest
             Speed = 10
         };
 
-        await HistoricManager.AddHistoric(entity);
+        await HistoricManager.AddHistoric(@entity);
 
         Assert.Pass();
     }

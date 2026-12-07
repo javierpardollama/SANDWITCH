@@ -62,7 +62,7 @@ public class StateManagerTest : BaseManagerTest
     /// </summary>
     private void SetUpLogger()
     {
-        var loggerFactory = LoggerFactory.Create(builder =>
+        var @loggerfactory = LoggerFactory.Create(builder =>
         {
             builder
                 .AddFilter("Default", LogLevel.Information)
@@ -70,7 +70,7 @@ public class StateManagerTest : BaseManagerTest
                 .AddFilter("System", LogLevel.Warning);
         });
 
-        Logger = loggerFactory.CreateLogger<StateManager>();
+        Logger = @loggerfactory.CreateLogger<StateManager>();
     }
 
     /// <summary>
@@ -128,14 +128,14 @@ public class StateManagerTest : BaseManagerTest
     [Test]
     public async Task UpdateState()
     {
-        State entity = new()
+        State @entity = new()
         {
             Id = 2,
             ImageUri = "URL/Guipuzcoa_500px.png",
             Name = "Guipuzcoa"
         };
 
-        await StateManager.UpdateState(entity);
+        await StateManager.UpdateState(@entity);
 
         Assert.Pass();
     }
@@ -147,13 +147,13 @@ public class StateManagerTest : BaseManagerTest
     [Test]
     public async Task AddState()
     {
-        State entity = new()
+        State @entity = new()
         {
             ImageUri = "URL/Asturias_500px.png",
             Name = "Asturias"
         };
 
-        await StateManager.AddState(entity);
+        await StateManager.AddState(@entity);
 
         Assert.Pass();
     }
@@ -165,14 +165,14 @@ public class StateManagerTest : BaseManagerTest
     [Test]
     public void CheckName()
     {
-        State entity = new()
+        State @entity = new()
         {
             Id = 3,
             Name = "Cantabria",
             ImageUri = "URL/Cantabria_500px.png",
         };
 
-        var exception = Assert.ThrowsAsync<ServiceException>(async () => await StateManager.CheckName(entity.Name));
+        var exception = Assert.ThrowsAsync<ServiceException>(async () => await StateManager.CheckName(@entity.Name));
 
         Assert.Pass();
     }

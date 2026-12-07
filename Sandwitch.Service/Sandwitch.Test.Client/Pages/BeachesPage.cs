@@ -31,8 +31,8 @@ public class BeachesPage(IWebDriver driver, WebDriverWait wait)
 
     public BeachesPage ClickFirstTableCell()
     {
-        var firstCell = wait.Until(d => d.FindElements(TableCells)).First();
-        firstCell.Click();
+        var @firstcell = wait.Until(d => d.FindElements(TableCells)).First();
+        @firstcell.Click();
         return this;
     }
 

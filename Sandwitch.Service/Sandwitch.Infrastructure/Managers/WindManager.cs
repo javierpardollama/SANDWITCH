@@ -57,14 +57,14 @@ public class WindManager(
     /// <returns>Instance of <see cref="Task{IList{CatalogDto}}" /></returns>
     public async Task<IList<CatalogDto>> FindAllWind()
     {
-        IList<CatalogDto> @Winds = await Context.Wind
+        IList<CatalogDto> @winds = await Context.Wind
             .TagWith("FindAllWind")
             .AsNoTracking()
             .AsSplitQuery()
             .Select(x => x.ToCatalog())
             .ToListAsync();
 
-        return @Winds;
+        return @winds;
     }
 
     /// <summary>
@@ -105,7 +105,7 @@ public class WindManager(
     /// <returns>Instance of <see cref="IList{HistoricDto}" /></returns>
     public async Task<IList<HistoricDto>> FindAllHistoricByWindId(int @id)
     {
-        IList<HistoricDto> @Historics = await Context.Historic
+        IList<HistoricDto> @historics = await Context.Historic
             .TagWith("FindAllHistoricByWindId")
             .AsNoTracking()
             .AsSplitQuery()
@@ -115,7 +115,7 @@ public class WindManager(
             .Select(x => x.ToDto())
             .ToListAsync();
 
-        return @Historics;
+        return @historics;
     }
 
     /// <summary>
@@ -125,21 +125,21 @@ public class WindManager(
     /// <returns>Instance of <see cref="Task{Wind}" /></returns>
     public async Task<Wind> FindWindById(int @id)
     {
-        Wind @Wind = await Context.Wind
+        Wind @wind = await Context.Wind
             .TagWith("FindWindById")
             .Where(x => x.Id == @id)
             .FirstOrDefaultAsync();
 
-        if (@Wind == null)
+        if (@wind == null)
         {
             // Log
-            var logData = nameof(Wind)
+            var @logdata = nameof(Wind)
                           + " with Id "
                           + @id
                           + " was not found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(Wind)
                                        + " with Id "
@@ -147,7 +147,7 @@ public class WindManager(
                                        + " does not exist");
         }
 
-        return @Wind;
+        return @wind;
     }
 
     /// <summary>
@@ -159,20 +159,20 @@ public class WindManager(
     {
         try
         {
-            Wind @Wind = await FindWindById(@id);
+            Wind @wind = await FindWindById(@id);
 
-            Context.Wind.Remove(@Wind);
+            Context.Wind.Remove(@wind);
 
             await Context.SaveChangesAsync();
 
             // Log
-            var logData = nameof(Wind)
+            var @logdata = nameof(Wind)
                           + " with Id "
-                          + @Wind.Id
+                          + @wind.Id
                           + " was removed at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogInformation(logData);
+            logger.LogInformation(@logdata);
         }
         catch (DbUpdateConcurrencyException)
         {
@@ -189,13 +189,13 @@ public class WindManager(
     {
         await CheckName(@entity.Id, @entity.Name);
 
-        Wind @Wind = await FindWindById(@entity.Id);
-        @Wind.Name = @entity.Name.Trim();
-        @Wind.ImageUri = @entity.ImageUri.Trim();
+        Wind @wind = await FindWindById(@entity.Id);
+        @wind.Name = @entity.Name.Trim();
+        @wind.ImageUri = @entity.ImageUri.Trim();
 
         try
         {
-            Context.Wind.Update(Wind);
+            Context.Wind.Update(@wind);
 
             await Context.SaveChangesAsync();
         }
@@ -205,15 +205,15 @@ public class WindManager(
         }
 
         // Log
-        var logData = nameof(Wind)
+        var @logdata = nameof(Wind)
                       + " with Id "
-                      + @Wind.Id
+                      + @wind.Id
                       + " was modified at "
                       + DateTime.Now.ToShortTimeString();
 
-        logger.LogInformation(logData);
+        logger.LogInformation(@logdata);
 
-        return @Wind;
+        return @wind;
     }
 
     /// <summary>
@@ -233,13 +233,13 @@ public class WindManager(
         if (@found)
         {
             // Log
-            var logData = nameof(Wind)
+            var @logdata = nameof(Wind)
                           + " with Name "
                           + @name
                           + " was already found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(Wind)
                                        + " with Name "
@@ -247,7 +247,7 @@ public class WindManager(
                                        + " already exists");
         }
 
-        return @found;
+        return false;
     }
 
     /// <summary>
@@ -268,13 +268,13 @@ public class WindManager(
         if (@found)
         {
             // Log
-            var logData = nameof(Wind)
+            var @logdata = nameof(Wind)
                           + " with Name "
                           + @name
                           + " was already found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(Wind)
                                        + " with Name "
@@ -282,7 +282,7 @@ public class WindManager(
                                        + " already exists");
         }
 
-        return @found;
+        return false;
     }
 
     /// <summary>
@@ -305,13 +305,13 @@ public class WindManager(
         if (@dto is null)
         {
             // Log
-            var logData = nameof(Wind)
+            var @logdata = nameof(Wind)
                           + " with Id "
                           + @id
                           + " was not found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(Wind)
                                        + " with Id "

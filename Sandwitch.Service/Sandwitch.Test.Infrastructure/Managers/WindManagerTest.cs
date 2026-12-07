@@ -60,7 +60,7 @@ public class WindManagerTest : BaseManagerTest
     /// </summary>
     private void SetUpLogger()
     {
-        var loggerFactory = LoggerFactory.Create(builder =>
+        var @loggerfactory = LoggerFactory.Create(builder =>
         {
             builder
                 .AddFilter("Default", LogLevel.Information)
@@ -68,7 +68,7 @@ public class WindManagerTest : BaseManagerTest
                 .AddFilter("System", LogLevel.Warning);
         });
 
-        Logger = loggerFactory.CreateLogger<WindManager>();
+        Logger = @loggerfactory.CreateLogger<WindManager>();
     }
 
     /// <summary>
@@ -138,14 +138,14 @@ public class WindManagerTest : BaseManagerTest
     [Test]
     public async Task UpdateWind()
     {
-        Wind entity = new()
+        Wind @entity = new()
         {
             Id = 2,
             ImageUri = "URL/North_West_500px.png",
             Name = "North West"
         };
 
-        await WindManager.UpdateWind(entity);
+        await WindManager.UpdateWind(@entity);
 
         Assert.Pass();
     }
@@ -157,13 +157,13 @@ public class WindManagerTest : BaseManagerTest
     [Test]
     public async Task AddWind()
     {
-        Wind entity = new()
+        Wind @entity = new()
         {
             ImageUri = "URL/Sudoeste_500px.png",
             Name = "Sudoeste"
         };
 
-        await WindManager.AddWind(entity);
+        await WindManager.AddWind(@entity);
 
         Assert.Pass();
     }

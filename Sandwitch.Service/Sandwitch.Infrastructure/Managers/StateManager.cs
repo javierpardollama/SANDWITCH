@@ -40,13 +40,13 @@ public class StateManager(
         }
 
         // Log
-        var logData = nameof(State)
+        var @logdata = nameof(State)
                       + " with Id "
                       + @entity.Id
                       + " was added at "
                       + DateTime.Now.ToShortTimeString();
 
-        logger.LogInformation(logData);
+        logger.LogInformation(@logdata);
 
         return @entity;
     }
@@ -57,14 +57,14 @@ public class StateManager(
     /// <returns>Instance of <see cref="Task{IList{CatalogDto}}" /></returns>
     public async Task<IList<CatalogDto>> FindAllState()
     {
-        IList<CatalogDto> @States = await Context.State
+        IList<CatalogDto> @states = await Context.State
             .TagWith("FindAllState")
             .AsNoTracking()
             .AsSplitQuery()
             .Select(x=> x.ToCatalog())
             .ToListAsync();
 
-        return @States;
+        return @states;
     }
 
     /// <summary>
@@ -106,21 +106,21 @@ public class StateManager(
     /// <returns>Instance of <see cref="Task{State}" /></returns>
     public async Task<State> FindStateById(int @id)
     {
-        var @State = await Context.State
+        var @state = await Context.State
             .TagWith("FindStateById")
             .Where(x => x.Id == @id)
             .FirstOrDefaultAsync();
 
-        if (@State == null)
+        if (@state == null)
         {
             // Log
-            var logData = nameof(State)
+            var @logdata = nameof(State)
                           + " with Id "
-                          + id
+                          + @id
                           + " was not found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(State)
                                        + " with Id "
@@ -128,7 +128,7 @@ public class StateManager(
                                        + " does not exist");
         }
 
-        return @State;
+        return @state;
     }
 
     /// <summary>
@@ -140,20 +140,20 @@ public class StateManager(
     {
         try
         {
-            State @State = await FindStateById(@id);
+            State @state = await FindStateById(@id);
 
-            Context.State.Remove(@State);
+            Context.State.Remove(@state);
 
             await Context.SaveChangesAsync();
 
             // Log
-            var logData = nameof(State)
+            var @logdata = nameof(State)
                           + " with Id "
-                          + @State.Id
+                          + @state.Id
                           + " was removed at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogInformation(logData);
+            logger.LogInformation(@logdata);
         }
         catch (DbUpdateConcurrencyException)
         {
@@ -168,15 +168,15 @@ public class StateManager(
     /// <returns>Instance of <see cref="Task{State}" /></returns>
     public async Task<State> UpdateState(State @entity)
     {
-        await CheckName(entity.Id, entity.Name);
+        await CheckName(@entity.Id, @entity.Name);
 
-        State @State = await FindStateById(entity.Id);
-        @State.Name = entity.Name.Trim();
-        @State.ImageUri = entity.ImageUri.Trim();
+        State @state = await FindStateById(@entity.Id);
+        @state.Name = @entity.Name.Trim();
+        @state.ImageUri = @entity.ImageUri.Trim();
 
         try
         {
-            Context.State.Update(@State);
+            Context.State.Update(@state);
 
             await Context.SaveChangesAsync();
         }
@@ -186,15 +186,15 @@ public class StateManager(
         }
 
         // Log
-        var logData = nameof(State)
+        var @logdata = nameof(State)
                       + " with Id "
                       + @entity.Id
                       + " was modified at "
                       + DateTime.Now.ToShortTimeString();
 
-        logger.LogInformation(logData);
+        logger.LogInformation(@logdata);
 
-        return @State;
+        return @state;
     }
 
     /// <summary>
@@ -214,13 +214,13 @@ public class StateManager(
         if (@found)
         {
             // Log
-            var logData = nameof(State)
+            var @logdata = nameof(State)
                           + " with Name "
                           + @name
                           + " was already found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(State)
                                        + " with Name "
@@ -228,7 +228,7 @@ public class StateManager(
                                        + " already exists");
         }
 
-        return @found;
+        return false;
     }
 
     /// <summary>
@@ -249,13 +249,13 @@ public class StateManager(
         if (@found)
         {
             // Log
-            var logData = nameof(State)
+            var @logdata = nameof(State)
                           + " with Name "
                           + @name
                           + " was already found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(State)
                                        + " with Name "
@@ -263,7 +263,7 @@ public class StateManager(
                                        + " already exists");
         }
 
-        return @found;
+        return false;
     }
 
     /// <summary>
@@ -286,13 +286,13 @@ public class StateManager(
         if (@dto is null)
         {
             // Log
-            var logData = nameof(State)
+            var @logdata = nameof(State)
                           + " with Id "
                           + @id
                           + " was not found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(State)
                                        + " with Id "

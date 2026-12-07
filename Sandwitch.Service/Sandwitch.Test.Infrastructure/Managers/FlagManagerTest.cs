@@ -60,7 +60,7 @@ public class FlagManagerTest : BaseManagerTest
     /// </summary>
     private void SetUpLogger()
     {
-        var loggerFactory = LoggerFactory.Create(builder =>
+        var @loggerfactory = LoggerFactory.Create(builder =>
         {
             builder
                 .AddFilter("Default", LogLevel.Information)
@@ -68,7 +68,7 @@ public class FlagManagerTest : BaseManagerTest
                 .AddFilter("System", LogLevel.Warning);
         });
 
-        Logger = loggerFactory.CreateLogger<FlagManager>();
+        Logger = @loggerfactory.CreateLogger<FlagManager>();
     }
 
     /// <summary>
@@ -157,13 +157,13 @@ public class FlagManagerTest : BaseManagerTest
     [Test]
     public async Task AddFlag()
     {
-        Flag Flag = new()
+        Flag @flag = new()
         {
             ImageUri = "URL/Verde_500px.png",
             Name = "Verde"
         };
 
-        await FlagManager.AddFlag(Flag);
+        await FlagManager.AddFlag(@flag);
 
         Assert.Pass();
     }

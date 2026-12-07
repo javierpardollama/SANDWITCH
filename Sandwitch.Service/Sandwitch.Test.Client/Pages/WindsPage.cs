@@ -31,8 +31,8 @@ public class WindsPage(IWebDriver driver, WebDriverWait wait)
 
     public WindsPage ClickFirstTableCell()
     {
-        var firstCell = wait.Until(d => d.FindElements(TableCells)).First();
-        firstCell.Click();
+        var @firstcell = wait.Until(d => d.FindElements(TableCells)).First();
+        @firstcell.Click();
         return this;
     }
 

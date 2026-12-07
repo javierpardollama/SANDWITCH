@@ -74,17 +74,17 @@ public interface IBeachManager : IBaseManager
     /// <summary>
     ///     Adds Beach Town
     /// </summary>
-    /// <param name="Townes">Injected <see cref="List{Town}" /></param>
+    /// <param name="towns">Injected <see cref="List{Town}" /></param>
     /// <param name="entity">Injected <see cref="Beach" /></param>
     /// <returns>Instance of <see cref="Task" /></returns>
-    public Task AddBeachTown(List<Town> @Townes, Beach @entity);
+    public Task AddBeachTown(List<Town> @towns, Beach @entity);
 
     /// <summary>
     ///     Adds Historic
     /// </summary>
     /// <param name="entity">Injected <see cref="Beach" /></param>
     /// <returns>Instance of <see cref="Task" /></returns>
-    public Task AddHistoric(Beach entity);
+    public Task AddHistoric(Beach @entity);
 
     /// <summary>
     /// Finds All Town By Ids

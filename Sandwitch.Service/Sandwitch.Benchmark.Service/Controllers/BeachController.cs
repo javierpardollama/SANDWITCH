@@ -17,11 +17,11 @@ public class BeachController
             new AuthenticationHeaderValue("Basic",
                 Convert.ToBase64String(Encoding.UTF8.GetBytes("Ariel" + ":" + "T/R4J6eyvNG<6ne!")));
 
-        var response = await Client.GetAsync("all");
-        response.EnsureSuccessStatusCode();
-        var Beaches = await response.Content.ReadFromJsonAsync<List<ViewCatalog>>();
+        var @response = await Client.GetAsync("all");
+        @response.EnsureSuccessStatusCode();
+        var @beaches = await @response.Content.ReadFromJsonAsync<List<ViewCatalog>>();
 
-        return Beaches;
+        return @beaches;
     }
 
     [Benchmark]
@@ -31,11 +31,11 @@ public class BeachController
             new AuthenticationHeaderValue("Basic",
                 Convert.ToBase64String(Encoding.UTF8.GetBytes("Ariel" + ":" + "T/R4J6eyvNG<6ne!")));
 
-        var response = await Client.GetAsync(string.Concat("all/Historic/", 1));
-        response.EnsureSuccessStatusCode();
-        var Historics = await response.Content.ReadFromJsonAsync<List<ViewHistoric>>();
+        var @response = await Client.GetAsync(string.Concat("all/Historic/", 1));
+        @response.EnsureSuccessStatusCode();
+        var @historics = await @response.Content.ReadFromJsonAsync<List<ViewHistoric>>();
 
-        return Historics;
+        return @historics;
     }
 
     [Benchmark]
@@ -45,12 +45,12 @@ public class BeachController
             new AuthenticationHeaderValue("Basic",
                 Convert.ToBase64String(Encoding.UTF8.GetBytes("Ariel" + ":" + "T/R4J6eyvNG<6ne!")));
 
-        var content = JsonContent.Create(new FilterPage { Index = 0, Size = 20 });
+        var @content = JsonContent.Create(new FilterPage { Index = 0, Size = 20 });
 
-        var response = await Client.PostAsync("page", content);
-        response.EnsureSuccessStatusCode();
-        var Beaches = await response.Content.ReadFromJsonAsync<ViewPage<ViewBeach>>();
+        var @response = await Client.PostAsync("page", @content);
+        @response.EnsureSuccessStatusCode();
+        var @beaches = await @response.Content.ReadFromJsonAsync<ViewPage<ViewBeach>>();
 
-        return Beaches;
+        return @beaches;
     }
 }

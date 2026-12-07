@@ -22,23 +22,23 @@ public class FinderManager(
     /// <returns>Instance of <see cref="Task{IList{FinderDto}}" /></returns>
     public async Task<IList<FinderDto>> FindAllFinder()
     {
-        var StatesTask = new ValueTask<List<FinderDto>>(
+        var @statestask = new ValueTask<List<FinderDto>>(
             Context.State
                 .AsNoTracking()
                 .Select(p => p.ToFinder())
                 .ToListAsync());
 
-        var TownesTask = new ValueTask<List<FinderDto>>(
+        var @townstask = new ValueTask<List<FinderDto>>(
             Context.Town
                 .AsNoTracking()
                 .Select(p => p.ToFinder())
                 .ToListAsync());
 
-        var resultsTasks = await Task.WhenAll(StatesTask.AsTask(), TownesTask.AsTask());
+        var @resultstasks = await Task.WhenAll(@statestask.AsTask(), @townstask.AsTask());
 
-        var Finderes = resultsTasks[0].Union(resultsTasks[1]).ToList();
+        var @finders = resultstasks[0].Union(resultstasks[1]).ToList();
 
-        return Finderes;
+        return @finders;
     }
 
     /// <summary>
@@ -46,17 +46,17 @@ public class FinderManager(
     /// </summary>
     /// <param name="id">Injected <see cref="int" /></param>
     /// <param name="group">Injected <see cref="string" /></param>
-    /// <returns>Instance of <see cref="Task{IList{Beach}}" /></returns>
+    /// <returns>Instance of <see cref="Task{IList{BeachDto}}" /></returns>
     public async Task<IList<BeachDto>> FindAllBeachByFinderId(int @id, string @group)
     {
         Expression<Func<Beach, bool>> expression = group switch
         {
-            nameof(Town) => x => x.BeachTowns.Any(x=> x.TownId == @id),
-            nameof(State) => x => x.BeachTowns.Any(x => x.Town.StateId == @id),
+            nameof(Town) => x => x.BeachTowns.Any(y=> y.TownId == @id),
+            nameof(State) => x => x.BeachTowns.Any(y => y.Town.StateId == @id),
             _ => x => false
         };
 
-        IList<BeachDto> @Beaches = await Context.Beach
+        IList<BeachDto> @beaches = await Context.Beach
             .TagWith("FindAllBeachByFinderId")
             .AsNoTracking()
             .AsSplitQuery()
@@ -70,6 +70,6 @@ public class FinderManager(
             .Select(x =>x.ToDto())
             .ToListAsync();      
 
-        return @Beaches;
+        return @beaches;
     }
 }

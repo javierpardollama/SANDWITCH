@@ -40,9 +40,9 @@ public class WindControllerTest
     [Test]
     public async Task FindAllWind()
     {
-        var response = await Client.GetAsync("all");
-        response.EnsureSuccessStatusCode();
-        var Winds = await response.Content.ReadFromJsonAsync<List<ViewCatalog>>();
+        var @response = await Client.GetAsync("all");
+        @response.EnsureSuccessStatusCode();
+        var @winds = await @response.Content.ReadFromJsonAsync<List<ViewCatalog>>();
 
         Assert.Pass();
     }
@@ -50,11 +50,11 @@ public class WindControllerTest
     [Test]
     public async Task FindPaginatedWind()
     {
-        var content = JsonContent.Create(new FilterPage { Index = 0, Size = 20 });
+        var @content = JsonContent.Create(new FilterPage { Index = 0, Size = 20 });
 
-        var response = await Client.PostAsync("page", content);
-        response.EnsureSuccessStatusCode();
-        var Winds = await response.Content.ReadFromJsonAsync<ViewPage<ViewWind>>();
+        var @response = await Client.PostAsync("page", @content);
+        @response.EnsureSuccessStatusCode();
+        var @winds = await @response.Content.ReadFromJsonAsync<ViewPage<ViewWind>>();
 
         Assert.Pass();
     }

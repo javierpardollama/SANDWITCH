@@ -40,9 +40,9 @@ public class FinderControllerTest
     [Test]
     public async Task FindAllFinder()
     {
-        var response = await Client.GetAsync("all");
-        response.EnsureSuccessStatusCode();
-        var Finderes = await response.Content.ReadFromJsonAsync<List<ViewFinder>>();
+        var @response = await Client.GetAsync("all");
+        @response.EnsureSuccessStatusCode();
+        var @finders = await response.Content.ReadFromJsonAsync<List<ViewFinder>>();
 
         Assert.Pass();
     }
@@ -50,11 +50,11 @@ public class FinderControllerTest
     [Test]
     public async Task FindAllBeachByFinderId()
     {
-        var content = JsonContent.Create(new FinderBeach { Id = 1, Group = "Town" });
+        var @content = JsonContent.Create(new FinderBeach { Id = 1, Group = "Town" });
 
-        var response = await Client.PostAsync("all/beach/", content);
-        response.EnsureSuccessStatusCode();
-        var Beaches = await response.Content.ReadFromJsonAsync<List<ViewBeach>>();
+        var @response = await Client.PostAsync("all/beach/", @content);
+        @response.EnsureSuccessStatusCode();
+        var @beaches = await response.Content.ReadFromJsonAsync<List<ViewBeach>>();
 
         Assert.Pass();
     }

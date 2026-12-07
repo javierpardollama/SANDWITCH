@@ -31,8 +31,8 @@ public class FlagsPage(IWebDriver driver, WebDriverWait wait)
 
     public FlagsPage ClickFirstTableCell()
     {
-        var firstCell = wait.Until(d => d.FindElements(TableCells)).First();
-        firstCell.Click();
+        var @firstcell = wait.Until(d => d.FindElements(TableCells)).First();
+        @firstcell.Click();
         return this;
     }
 

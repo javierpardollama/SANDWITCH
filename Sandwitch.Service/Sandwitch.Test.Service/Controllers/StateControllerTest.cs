@@ -40,9 +40,9 @@ public class StateControllerTest
     [Test]
     public async Task FindAllState()
     {
-        var response = await Client.GetAsync("all");
-        response.EnsureSuccessStatusCode();
-        var States = await response.Content.ReadFromJsonAsync<List<ViewCatalog>>();
+        var @response = await Client.GetAsync("all");
+        @response.EnsureSuccessStatusCode();
+        var @states = await @response.Content.ReadFromJsonAsync<List<ViewCatalog>>();
 
         Assert.Pass();
     }
@@ -50,11 +50,11 @@ public class StateControllerTest
     [Test]
     public async Task FindPaginatedState()
     {
-        var content = JsonContent.Create(new FilterPage { Index = 0, Size = 20 });
+        var @content = JsonContent.Create(new FilterPage { Index = 0, Size = 20 });
 
-        var response = await Client.PostAsync("page", content);
-        response.EnsureSuccessStatusCode();
-        var States = await response.Content.ReadFromJsonAsync<ViewPage<ViewState>>();
+        var @response = await Client.PostAsync("page", @content);
+        @response.EnsureSuccessStatusCode();
+        var @states = await @response.Content.ReadFromJsonAsync<ViewPage<ViewState>>();
 
         Assert.Pass();
     }

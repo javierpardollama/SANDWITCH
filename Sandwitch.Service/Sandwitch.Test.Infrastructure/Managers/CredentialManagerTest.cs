@@ -58,7 +58,7 @@ public class CredentialManagerTest : BaseManagerTest
     /// </summary>
     private void SetUpLogger()
     {
-        var loggerFactory = LoggerFactory.Create(builder =>
+        var @loggerfactory = LoggerFactory.Create(builder =>
         {
             builder
                 .AddFilter("Default", LogLevel.Information)
@@ -66,7 +66,7 @@ public class CredentialManagerTest : BaseManagerTest
                 .AddFilter("System", LogLevel.Warning);
         });
 
-        Logger = loggerFactory.CreateLogger<CredentialManager>();
+        Logger = @loggerfactory.CreateLogger<CredentialManager>();
     }
 
     /// <summary>

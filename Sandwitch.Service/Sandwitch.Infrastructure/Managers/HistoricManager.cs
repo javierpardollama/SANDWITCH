@@ -24,27 +24,27 @@ public class HistoricManager(
     /// </summary>
     /// <param name="id">Injected <see cref="int" /></param>
     /// <returns>Instance of <see cref="Task{Beach}" /></returns>
-    public async Task<Beach> FindBeachById(int id)
+    public async Task<Beach> FindBeachById(int @id)
     {
-        Beach @Beach = await Context.Beach
+        Beach @beach = await Context.Beach
             .TagWith("FindBeachById")
             .AsQueryable()
             .AsSplitQuery()
             .Include(x => x.BeachTowns)
             .ThenInclude(x => x.Town)
-            .Where(x => x.Id == id)
+            .Where(x => x.Id == @id)
             .FirstOrDefaultAsync();
 
-        if (@Beach == null)
+        if (@beach == null)
         {
             // Log
-            var logData = nameof(Beach)
+            var @logdata = nameof(Beach)
                           + " with Id "
                           + id
                           + " was not found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(Beach)
                                        + " with Id "
@@ -52,7 +52,7 @@ public class HistoricManager(
                                        + " does not exist");
         }
 
-        return @Beach;
+        return @beach;
     }
 
     /// <summary>
@@ -60,23 +60,23 @@ public class HistoricManager(
     /// </summary>
     /// <param name="id">Injected <see cref="int" /></param>
     /// <returns>Instance of <see cref="Task{Flag}" /></returns>
-    public async Task<Flag> FindFlagById(int id)
+    public async Task<Flag> FindFlagById(int @id)
     {
-        Flag @Flag = await Context.Flag
+        Flag @flag = await Context.Flag
             .TagWith("FindFlagById")
             .Where(x => x.Id == id)
             .FirstOrDefaultAsync();
 
-        if (@Flag == null)
+        if (@flag == null)
         {
             // Log
-            var logData = nameof(Flag)
+            var @logdata = nameof(Flag)
                           + " with Id "
-                          + id
+                          + @id
                           + " was not found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(Flag)
                                        + " with Id "
@@ -84,7 +84,7 @@ public class HistoricManager(
                                        + " does not exist");
         }
 
-        return @Flag;
+        return @flag;
     }
 
     /// <summary>
@@ -94,7 +94,7 @@ public class HistoricManager(
     /// <returns>Instance of <see cref="Task{Historic}" /></returns>
     public async Task<Historic> AddHistoric(Historic @entity)
     {
-        Historic @Historic = new()
+        Historic @historic = new()
         {
             Beach = await FindBeachById(@entity.BeachId),
             Flag = await FindFlagById(@entity.FlagId),
@@ -107,20 +107,20 @@ public class HistoricManager(
             Temperature = @entity.Temperature
         };
 
-        Context.Historic.Add(@Historic);
+        Context.Historic.Add(@historic);
 
         await Context.SaveChangesAsync();
 
         // Log
-        var logData = nameof(Historic)
+        var @logdata = nameof(Historic)
                       + " with Id "
-                      + @Historic.Id
+                      + @historic.Id
                       + " was added at "
                       + DateTime.Now.ToShortTimeString();
 
-        logger.LogInformation(logData);
+        logger.LogInformation(@logdata);
 
-        return @Historic;
+        return @historic;
     }
 
     /// <summary>
@@ -128,31 +128,31 @@ public class HistoricManager(
     /// </summary>
     /// <param name="id">Injected <see cref="int" /></param>
     /// <returns>Instance of <see cref="Task{Wind}" /></returns>
-    public async Task<Wind> FindWindById(int id)
+    public async Task<Wind> FindWindById(int @id)
     {
-        Wind @Wind = await Context.Wind
+        Wind @wind = await Context.Wind
             .TagWith("FindWindById")
             .Where(x => x.Id == id)
             .FirstOrDefaultAsync();
 
-        if (@Wind == null)
+        if (@wind == null)
         {
             // Log
-            var logData = nameof(Wind)
+            var @logdata = nameof(Wind)
                           + " with Id "
-                          + id
+                          + @id
                           + " was not found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(Wind)
                                        + " with Id "
-                                       + id
+                                       + @id
                                        + " does not exist");
         }
 
-        return @Wind;
+        return @wind;
     }
 
     /// <summary>
@@ -160,7 +160,7 @@ public class HistoricManager(
     /// </summary>
     /// <param name="id">Injected <see cref="int" /></param>
     /// <returns>Instance of <see cref="Task{HistoricDto}" /></returns>
-    public async Task<HistoricDto> ReloadHistoricById(int id)
+    public async Task<HistoricDto> ReloadHistoricById(int @id)
     {
         HistoricDto @dto = await Context.Historic
             .TagWith("ReloadHistoricById")
@@ -169,7 +169,7 @@ public class HistoricManager(
             .Include(x => x.Beach)
             .Include(x => x.Wind)
             .Include(x => x.Flag)
-            .Where(x => x.Id == id)
+            .Where(x => x.Id == @id)
             .Select(x => x.ToDto())
             .FirstOrDefaultAsync();
             
@@ -177,17 +177,17 @@ public class HistoricManager(
         if (@dto is null)
         {
             // Log
-            var logData = nameof(Historic)
+            var @logdata = nameof(Historic)
                           + " with Id "
-                          + id
+                          + @id
                           + " was not found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(Historic)
                                        + " with Id "
-                                       + id
+                                       + @id
                                        + " does not exist");
         }
 

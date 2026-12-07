@@ -40,13 +40,13 @@ public class TownManager(
         }
 
         // Log
-        var logData = nameof(Town)
+        var @logdata = nameof(Town)
                       + " with Id "
                       + @entity.Id
                       + " was added at "
                       + DateTime.Now.ToShortTimeString();
 
-        logger.LogInformation(logData);
+        logger.LogInformation(@logdata);
 
         return @entity;
     }
@@ -57,14 +57,14 @@ public class TownManager(
     /// <returns>Instance of <see cref="Task{IList{CatalogDto}}" /></returns>
     public async Task<IList<CatalogDto>> FindAllTown()
     {
-        IList<CatalogDto> @Townes = await Context.Town
+        IList<CatalogDto> @towns = await Context.Town
             .TagWith("FindAllTown")
             .AsNoTracking()
             .AsSplitQuery()
             .Select(x => x.ToCatalog())
             .ToListAsync();
 
-        return @Townes;
+        return @towns;
     }
 
     /// <summary>
@@ -106,29 +106,29 @@ public class TownManager(
     /// <returns>Instance of <see cref="Task{Town}" /></returns>
     public async Task<Town> FindTownById(int @id)
     {
-        Town @Town = await Context.Town
+        Town @town = await Context.Town
             .TagWith("FindTownById")
             .Where(x => x.Id == @id)
             .FirstOrDefaultAsync();
 
-        if (@Town == null)
+        if (@town == null)
         {
             // Log
-            var logData = nameof(Town)
+            var @logdata = nameof(Town)
                           + " with Id "
                           + id
                           + " was not found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(@Town)
                                        + " with Id "
-                                       + id
+                                       + @id
                                        + " does not exist");
         }
 
-        return @Town;
+        return @town;
     }
 
     /// <summary>
@@ -138,21 +138,21 @@ public class TownManager(
     /// <returns>Instance of <see cref="Task{State}" /></returns>
     public async Task<State> FindStateById(int @id)
     {
-        State @State = await Context.State
+        State @state = await Context.State
             .TagWith("FindStateById")
             .Where(x => x.Id == @id)
             .FirstOrDefaultAsync();
 
-        if (@State == null)
+        if (@state == null)
         {
             // Log
-            var logData = nameof(State)
+            var @logdata = nameof(State)
                           + " with Id "
                           + @id
                           + " was not found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(State)
                                        + " with Id "
@@ -160,7 +160,7 @@ public class TownManager(
                                        + " does not exist");
         }
 
-        return @State;
+        return @state;
     }
 
     /// <summary>
@@ -172,20 +172,20 @@ public class TownManager(
     {
         try
         {
-            Town @Town = await FindTownById(@id);
+            Town @town = await FindTownById(@id);
 
-            Context.Town.Remove(@Town);
+            Context.Town.Remove(@town);
 
             await Context.SaveChangesAsync();
 
             // Log
-            var logData = nameof(Town)
+            var @logdata = nameof(Town)
                           + " with Id "
-                          + @Town.Id
+                          + @town.Id
                           + " was removed at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogInformation(logData);
+            logger.LogInformation(@logdata);
         }
         catch (DbUpdateConcurrencyException)
         {
@@ -202,14 +202,14 @@ public class TownManager(
     {
         await CheckName(@entity.Id, @entity.Name);
 
-        Town @Town = await FindTownById(@entity.Id);
-        @Town.Name = @entity.Name.Trim();
-        @Town.State = await FindStateById(@entity.StateId);
-        @Town.ImageUri = @entity.ImageUri.Trim();
+        Town @town = await FindTownById(@entity.Id);
+        @town.Name = @entity.Name.Trim();
+        @town.State = await FindStateById(@entity.StateId);
+        @town.ImageUri = @entity.ImageUri.Trim();
 
         try
         {
-            Context.Town.Update(@Town);
+            Context.Town.Update(@town);
 
             await Context.SaveChangesAsync();
         }
@@ -219,15 +219,15 @@ public class TownManager(
         }
 
         // Log
-        var logData = nameof(Town)
+        var @logdata = nameof(Town)
                       + " with Id "
                       + @entity.Id
                       + " was modified at "
                       + DateTime.Now.ToShortTimeString();
 
-        logger.LogInformation(logData);
+        logger.LogInformation(@logdata);
 
-        return @Town;
+        return @town;
     }
 
     /// <summary>
@@ -247,13 +247,13 @@ public class TownManager(
         if (@found)
         {
             // Log
-            var logData = nameof(Town)
+            var @logdata = nameof(Town)
                           + " with Name "
                           + @name
                           + " was already found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(Town)
                                        + " with Name "
@@ -261,7 +261,7 @@ public class TownManager(
                                        + " already exists");
         }
 
-        return @found;
+        return false;
     }
 
     /// <summary>
@@ -282,13 +282,13 @@ public class TownManager(
         if (@found)
         {
             // Log
-            var logData = nameof(Town)
+            var @logdata = nameof(Town)
                           + " with Name "
                           + @name
                           + " was already found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(Town)
                                        + " with Name "
@@ -296,7 +296,7 @@ public class TownManager(
                                        + " already exists");
         }
 
-        return @found;
+        return false;
     }
 
     /// <summary>

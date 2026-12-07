@@ -17,10 +17,10 @@ public class FinderController
             new AuthenticationHeaderValue("Basic",
                 Convert.ToBase64String(Encoding.UTF8.GetBytes("Ariel" + ":" + "T/R4J6eyvNG<6ne!")));
 
-        var response = await Client.GetAsync("all");
-        response.EnsureSuccessStatusCode();
-        var Finderes = await response.Content.ReadFromJsonAsync<List<ViewFinder>>();
-        return Finderes;
+        var @response = await Client.GetAsync("all");
+        @response.EnsureSuccessStatusCode();
+        var @finders = await @response.Content.ReadFromJsonAsync<List<ViewFinder>>();
+        return @finders;
     }
 
     [Benchmark]
@@ -30,13 +30,13 @@ public class FinderController
             new AuthenticationHeaderValue("Basic",
                 Convert.ToBase64String(Encoding.UTF8.GetBytes("Ariel" + ":" + "T/R4J6eyvNG<6ne!")));
 
-        var content = JsonContent.Create(new FinderBeach { Id = 1, Group = "Town" });
+        var @content = JsonContent.Create(new FinderBeach { Id = 1, Group = "Town" });
 
 
-        var response = await Client.PostAsync("all/Beach", content);
-        response.EnsureSuccessStatusCode();
-        var Beaches = await response.Content.ReadFromJsonAsync<List<ViewBeach>>();
+        var @response = await Client.PostAsync("all/Beach", @content);
+        @response.EnsureSuccessStatusCode();
+        var @beaches = await @response.Content.ReadFromJsonAsync<List<ViewBeach>>();
 
-        return Beaches;
+        return @beaches;
     }
 }

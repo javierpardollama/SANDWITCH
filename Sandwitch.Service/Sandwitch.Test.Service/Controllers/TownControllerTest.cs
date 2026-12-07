@@ -40,9 +40,9 @@ public class TownControllerTest
     [Test]
     public async Task FindAllTown()
     {
-        var response = await Client.GetAsync("all");
-        response.EnsureSuccessStatusCode();
-        var Townes = await response.Content.ReadFromJsonAsync<List<ViewCatalog>>();
+        var @response = await Client.GetAsync("all");
+        @response.EnsureSuccessStatusCode();
+        var @towns = await @response.Content.ReadFromJsonAsync<List<ViewCatalog>>();
 
         Assert.Pass();
     }
@@ -50,11 +50,11 @@ public class TownControllerTest
     [Test]
     public async Task FindPaginatedTown()
     {
-        var content = JsonContent.Create(new FilterPage { Index = 0, Size = 20 });
+        var @content = JsonContent.Create(new FilterPage { Index = 0, Size = 20 });
 
-        var response = await Client.PostAsync("page", content);
-        response.EnsureSuccessStatusCode();
-        var Townes = await response.Content.ReadFromJsonAsync<ViewPage<ViewTown>>();
+        var @response = await Client.PostAsync("page", @content);
+        @response.EnsureSuccessStatusCode();
+        var @townes = await @response.Content.ReadFromJsonAsync<ViewPage<ViewTown>>();
 
         Assert.Pass();
     }

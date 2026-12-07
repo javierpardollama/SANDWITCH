@@ -17,11 +17,11 @@ public class WindController
             new AuthenticationHeaderValue("Basic",
                 Convert.ToBase64String(Encoding.UTF8.GetBytes("Ariel" + ":" + "T/R4J6eyvNG<6ne!")));
 
-        var response = await Client.GetAsync("all");
-        response.EnsureSuccessStatusCode();
-        var Winds = await response.Content.ReadFromJsonAsync<List<ViewCatalog>>();
+        var @response = await Client.GetAsync("all");
+        @response.EnsureSuccessStatusCode();
+        var @winds = await @response.Content.ReadFromJsonAsync<List<ViewCatalog>>();
 
-        return Winds;
+        return @winds;
     }
 
     [Benchmark]
@@ -31,12 +31,12 @@ public class WindController
             new AuthenticationHeaderValue("Basic",
                 Convert.ToBase64String(Encoding.UTF8.GetBytes("Ariel" + ":" + "T/R4J6eyvNG<6ne!")));
 
-        var content = JsonContent.Create(new FilterPage { Index = 0, Size = 20 });
+        var @content = JsonContent.Create(new FilterPage { Index = 0, Size = 20 });
 
-        var response = await Client.PostAsync("page", content);
-        response.EnsureSuccessStatusCode();
-        var Winds = await response.Content.ReadFromJsonAsync<ViewPage<ViewWind>>();
+        var @response = await Client.PostAsync("page", content);
+        @response.EnsureSuccessStatusCode();
+        var @winds = await @response.Content.ReadFromJsonAsync<ViewPage<ViewWind>>();
 
-        return Winds;
+        return @winds;
     }
 }

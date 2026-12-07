@@ -28,7 +28,7 @@ public class FlagManager(
     {
         await CheckName(@entity.Name);
 
-        Flag @Flag = new()
+        Flag @flag = new()
         {
             Name = entity.Name.Trim(),
             ImageUri = entity.ImageUri.Trim()
@@ -36,7 +36,7 @@ public class FlagManager(
 
         try
         {
-            await Context.Flag.AddAsync(@Flag);
+            await Context.Flag.AddAsync(@flag);
 
             await Context.SaveChangesAsync();
         }
@@ -46,15 +46,15 @@ public class FlagManager(
         }
 
         // Log
-        var logData = nameof(@Flag)
+        var @logdata = nameof(@Flag)
                       + " with Id "
-                      + @Flag.Id
+                      + @flag.Id
                       + " was added at "
                       + DateTime.Now.ToShortTimeString();
 
-        logger.LogInformation(logData);
+        logger.LogInformation(@logdata);
 
-        return @Flag;
+        return @flag;
     }
 
     /// <summary>
@@ -63,14 +63,14 @@ public class FlagManager(
     /// <returns>Instance of <see cref="Task{IList{CatalogDto}}" /></returns>
     public async Task<IList<CatalogDto>> FindAllFlag()
     {
-        IList<CatalogDto> @Flags = await Context.Flag
+        IList<CatalogDto> @flags = await Context.Flag
             .TagWith("FindAllFlag")
             .AsNoTracking()
             .AsSplitQuery()
             .Select(x => x.ToCatalog())
             .ToListAsync();
 
-        return @Flags;
+        return @flags;
     }
 
     /// <summary>
@@ -111,7 +111,7 @@ public class FlagManager(
     /// <returns>Instance of <see cref="Task{IList{HistoricDto}}" /></returns>
     public async Task<IList<HistoricDto>> FindAllHistoricByFlagId(int @id)
     {
-        IList<HistoricDto> @Historics = await Context.Historic
+        IList<HistoricDto> @historics = await Context.Historic
             .TagWith("FindAllHistoricByFlagId")
             .AsNoTracking()
             .AsSplitQuery()
@@ -121,7 +121,7 @@ public class FlagManager(
             .Select(x=> x.ToDto())
             .ToListAsync();
 
-        return @Historics;
+        return @historics;
     }
 
     /// <summary>
@@ -131,21 +131,21 @@ public class FlagManager(
     /// <returns>Instance of <see cref="Task{Flag}" /></returns>
     public async Task<Flag> FindFlagById(int @id)
     {
-        Flag @Flag = await Context.Flag
+        Flag @flag = await Context.Flag
             .TagWith("FindFlagById")
             .Where(x => x.Id == id)
             .FirstOrDefaultAsync();
 
-        if (@Flag == null)
+        if (@flag == null)
         {
             // Log
-            var logData = nameof(Flag)
+            var @logdata = nameof(Flag)
                           + " with Id "
                           + id
                           + " was not found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(Flag)
                                        + " with Id "
@@ -153,7 +153,7 @@ public class FlagManager(
                                        + " does not exist");
         }
 
-        return @Flag;
+        return @flag;
     }
 
     /// <summary>
@@ -165,20 +165,20 @@ public class FlagManager(
     {
         try
         {
-            Flag @Flag = await FindFlagById(@id);
+            Flag @flag = await FindFlagById(@id);
 
-            Context.Flag.Remove(@Flag);
+            Context.Flag.Remove(@flag);
 
             await Context.SaveChangesAsync();
 
             // Log
-            var logData = nameof(Flag)
+            var @logdata = nameof(Flag)
                           + " with Id "
-                          + @Flag.Id
+                          + @flag.Id
                           + " was removed at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogInformation(logData);
+            logger.LogInformation(@logdata);
         }
         catch (DbUpdateConcurrencyException)
         {
@@ -195,13 +195,13 @@ public class FlagManager(
     {
         await CheckName(@entity.Id, @entity.Name);
 
-        Flag @Flag = await FindFlagById(@entity.Id);
-        @Flag.Name = @entity.Name.Trim();
-        @Flag.ImageUri = @entity.ImageUri.Trim();
+        Flag @flag = await FindFlagById(@entity.Id);
+        @flag.Name = @entity.Name.Trim();
+        @flag.ImageUri = @entity.ImageUri.Trim();
 
         try
         {
-            Context.Flag.Update(@Flag);
+            Context.Flag.Update(@flag);
 
             await Context.SaveChangesAsync();
         }
@@ -211,15 +211,15 @@ public class FlagManager(
         }
 
         // Log
-        var logData = nameof(Flag)
+        var @logdata = nameof(Flag)
                       + " with Id "
-                      + Flag.Id
+                      + @flag.Id
                       + " was modified at "
                       + DateTime.Now.ToShortTimeString();
 
-        logger.LogInformation(logData);
+        logger.LogInformation(@logdata);
 
-        return @Flag;
+        return @flag;
     }
 
     /// <summary>
@@ -239,13 +239,13 @@ public class FlagManager(
         if (@found)
         {
             // Log
-            var logData = nameof(Flag)
+            var @logdata = nameof(Flag)
                           + " with Name "
                           + @name
                           + " was already found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(Flag)
                                        + " with Name "
@@ -253,7 +253,7 @@ public class FlagManager(
                                        + " already exists");
         }
 
-        return @found;
+        return false;
     }
 
     /// <summary>
@@ -274,13 +274,13 @@ public class FlagManager(
         if (@found)
         {
             // Log
-            var logData = nameof(Flag)
+            var @logdata = nameof(Flag)
                           + " with Name "
                           + @name
                           + " was already found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(Flag)
                                        + " with Name "
@@ -288,7 +288,7 @@ public class FlagManager(
                                        + " already exists");
         }
 
-        return @found;
+        return false;
     }
 
     /// <summary>
@@ -311,13 +311,13 @@ public class FlagManager(
         if (@dto is null)
         {
             // Log
-            var logData = nameof(Flag)
+            var @logdata = nameof(Flag)
                           + " with Id "
                           + @id
                           + " was not found at "
                           + DateTime.Now.ToShortTimeString();
 
-            logger.LogError(logData);
+            logger.LogError(@logdata);
 
             throw new ServiceException(nameof(Flag)
                                        + " with Id "

@@ -61,7 +61,7 @@ public class TownManagerTest : BaseManagerTest
     /// </summary>
     private void SetUpLogger()
     {
-        var loggerFactory = LoggerFactory.Create(builder =>
+        var @loggerfactory = LoggerFactory.Create(builder =>
         {
             builder
                 .AddFilter("Default", LogLevel.Information)
@@ -69,7 +69,7 @@ public class TownManagerTest : BaseManagerTest
                 .AddFilter("System", LogLevel.Warning);
         });
 
-        Logger = loggerFactory.CreateLogger<TownManager>();
+        Logger = @loggerfactory.CreateLogger<TownManager>();
     }
 
     /// <summary>
@@ -139,7 +139,7 @@ public class TownManagerTest : BaseManagerTest
     [Test]
     public async Task UpdateTown()
     {
-        Town entity = new()
+        Town @entity = new()
         {
             Id = 2,
             ImageUri = "URL/Musques_500px.png",
@@ -147,7 +147,7 @@ public class TownManagerTest : BaseManagerTest
             StateId = 1
         };
 
-        await TownManager.UpdateTown(entity);
+        await TownManager.UpdateTown(@entity);
 
         Assert.Pass();
     }
@@ -159,14 +159,14 @@ public class TownManagerTest : BaseManagerTest
     [Test]
     public async Task AddTown()
     {
-        Town entity = new()
+        Town @entity = new()
         {
             ImageUri = "URL/Sopela_500px.png",
             Name = "Sopela 4",
             StateId = 1
         };
 
-        await TownManager.AddTown(entity);
+        await TownManager.AddTown(@entity);
 
         Assert.Pass();
     }
@@ -178,14 +178,14 @@ public class TownManagerTest : BaseManagerTest
     [Test]
     public void CheckName()
     {
-        Town entity = new()
+        Town @entity = new()
         {
             Id = 3,
             Name = "Getxo",
             ImageUri = "URL/Getxo_500px.png",
         };
 
-        var exception = Assert.ThrowsAsync<ServiceException>(async () => await TownManager.CheckName(entity.Name));
+        var exception = Assert.ThrowsAsync<ServiceException>(async () => await TownManager.CheckName(@entity.Name));
 
         Assert.Pass();
     }

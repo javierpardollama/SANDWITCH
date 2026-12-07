@@ -27,7 +27,7 @@ public static class FlagProfile
     /// <summary>
     /// Transforms to Catalog Dto
     /// </summary>
-    /// <param name="entity">Injected <see cref="ApplicationRole"/></param>
+    /// <param name="entity">Injected <see cref="Flag"/></param>
     /// <returns>Instance of <see cref="CatalogDto"/></returns>
     public static CatalogDto ToCatalog(this Flag @entity)
     {

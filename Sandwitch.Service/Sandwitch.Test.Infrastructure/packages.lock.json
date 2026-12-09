@@ -934,8 +934,8 @@
       },
       "Microsoft.Extensions.Features": {
         "type": "Transitive",
-        "resolved": "11.0.0",
-        "contentHash": "gODUqX2PfYnTqu7uJW7/uuInBzrh+hewBkHO4aifVxiNmnvg/4bLPTYEz1FYvAJJr3UJFz6Kyyo3Nk7SEYfNZA=="
+        "resolved": "11.0.1",
+        "contentHash": "N7BkRa8oNgFeRekKcVBodEhbO9K/9gjYYA3WOm5ZVnhNXBYpgbLWX0K3hlEJFe3OkRqt5SDBrkmXhBBopKpanw=="
       },
       "Microsoft.Extensions.Http": {
         "type": "Transitive",
@@ -1013,20 +1013,20 @@
       },
       "Microsoft.Extensions.ServiceDiscovery": {
         "type": "Transitive",
-        "resolved": "11.0.1",
-        "contentHash": "xtMflRY1xgKiUj2dDe/thmBtne+Exy3oCrmdH/DDTAB4zuROP4eJLT3GTDv8xR+sIBeBbAX1cIVilb2JlS8oew==",
+        "resolved": "11.1.0",
+        "contentHash": "YQqo4Vdoe/8XOljFwnMqAougMH4OmaqSQbyZzG/1n3Zz/RpgVJX4K5yPKIXAS3poGDkX8SHeTTSGc/Ky/jhFcw==",
         "dependencies": {
-          "Microsoft.Extensions.Http": "11.0.0",
-          "Microsoft.Extensions.ServiceDiscovery.Abstractions": "11.0.1"
+          "Microsoft.Extensions.Http": "11.0.1",
+          "Microsoft.Extensions.ServiceDiscovery.Abstractions": "11.1.0"
         }
       },
       "Microsoft.Extensions.ServiceDiscovery.Abstractions": {
         "type": "Transitive",
-        "resolved": "11.0.1",
-        "contentHash": "icA94ton/GTUMFXg2dY5H29vrYFu4p5cdOrjxc9hoMs1C68aDqCYQmrYO/ZIxMHcyK9ZeP85zn+HcH2m0TT7oQ==",
+        "resolved": "11.1.0",
+        "contentHash": "ESf8XfqLMMMwSTl67sWdjHtyY8m9vrX8urCirhm1Ew8qaAWs2cYuCFTkaLwyJfMy9K4ikXc+BumAeCMF04tNIg==",
         "dependencies": {
-          "Microsoft.Extensions.Configuration.Binder": "11.0.0",
-          "Microsoft.Extensions.Features": "11.0.0"
+          "Microsoft.Extensions.Configuration.Binder": "11.0.1",
+          "Microsoft.Extensions.Features": "11.0.1"
         }
       },
       "Microsoft.Extensions.Telemetry": {
@@ -1720,7 +1720,7 @@
           "Microsoft.EntityFrameworkCore.Sqlite": "[11.0.1, )",
           "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore": "[11.0.1, )",
           "Microsoft.Extensions.Http.Resilience": "[11.1.0, )",
-          "Microsoft.Extensions.ServiceDiscovery": "[11.0.1, )",
+          "Microsoft.Extensions.ServiceDiscovery": "[11.1.0, )",
           "Microsoft.VisualStudio.Web.CodeGeneration.Design": "[10.0.3, )",
           "ModelContextProtocol.AspNetCore": "[2.4.1, )",
           "OpenTelemetry.Exporter.OpenTelemetryProtocol": "[1.21.0, )",

@@ -6,8 +6,7 @@
     "react-app",
     "react19",
     "cqrs-application",
-    "beachwatch-data",
-    "document-processing",
+    "beachwatch-data",    
     "mit-licensed",
     "net11",
     "nunit-tests",
@@ -27,7 +26,7 @@
   "packageManager": "npm@11.21.3",
   "scripts": {
     "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" | node -e \"require('fs').rmSync('out', { recursive: true, force: true })\"",
-    "dev": "next dev",
+    "dev": "next dev --experimental-https",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

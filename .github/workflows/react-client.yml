@@ -1,0 +1,59 @@
+name: Build React App
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'sandwitch.react.client/**'
+
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'sandwitch.react.client/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: sandwitch.react.client
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      issues: write
+
+    strategy:
+      matrix:
+        node-version: [26.x]
+
+    steps:
+      - name: 📦 Checkout repository
+        uses: actions/checkout@v7
+
+      - name: 🛠️ Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: 🔐 Exists package-lock.json 
+        run: test -f package-lock.json
+
+      - name: 📥 Install dependencies
+        run: npm ci --no-audit 
+
+      - name: 🔍 Seeks package-lock.json drift
+        run: git diff --exit-code package-lock.json
+
+      - name: ♻️ Clean project
+        run: npm run clean
+
+      - name: 🏗️ Build project
+        run: npm run build --if-present

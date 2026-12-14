@@ -4,12 +4,12 @@ on:
   push:
     branches: [ main ]
     paths:
-      - 'Sandwitch.Client/**'
+      - 'Sandwitch.Angular.Client/**'
 
   pull_request:
     branches: [ main ]
     paths:
-      - 'Sandwitch.Client/**'
+      - 'Sandwitch.Angular.Client/**'
 
 permissions:
   contents: read
@@ -20,7 +20,7 @@ concurrency:
 
 defaults:
   run:
-    working-directory: Sandwitch.Client
+    working-directory: Sandwitch.Angular.Client
 
 jobs:
   build:

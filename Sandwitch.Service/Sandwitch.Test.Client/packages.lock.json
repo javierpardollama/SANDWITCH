@@ -32,11 +32,11 @@
       },
       "Selenium.Support": {
         "type": "Direct",
-        "requested": "[4.54.0, )",
-        "resolved": "4.54.0",
-        "contentHash": "HRBNg/aD8YNqj9AHtdRoukGWSEHAj4AlUgYr31ZH/lMIZv19GVCcQNpegWnEFoXbgJcWBt4P+VDf/QZN9lnxTA==",
+        "requested": "[4.55.0, )",
+        "resolved": "4.55.0",
+        "contentHash": "huSW569GDRJ0RyKS36HkuY1pHp8ycHHcJoWNeuJnW8ZYF5bFCxEn7JF7tRxoReL8aeC22A1PS1LXw1fKQ0huIQ==",
         "dependencies": {
-          "Selenium.WebDriver": "4.54.0"
+          "Selenium.WebDriver": "4.55.0"
         }
       },
       "Microsoft.ApplicationInsights": {
@@ -115,8 +115,8 @@
       },
       "Selenium.WebDriver": {
         "type": "Transitive",
-        "resolved": "4.54.0",
-        "contentHash": "djqoNPLtvMpb3LFrOnD5bVJqHOP971psa93QmGPnSN0J9+imzvrvJBbsQNSM3DF7niSKq1YfNpw1Zxsd5UsQDA=="
+        "resolved": "4.55.0",
+        "contentHash": "7NUOK2kmatg+AuMR2Tk6eIj6O3QVaOsFwYAWg3LK/4faYfkp25GNYS4BeMnLWv9lQGQq8ACNqxq8SPWc9+lFYw=="
       }
     }
   }

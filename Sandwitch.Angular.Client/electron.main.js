@@ -20,7 +20,7 @@ const CreateWindow = () => {
 
     const mainurl = isdev
         ? 'https://localhost:4200'
-        : path.join(__dirname, 'dist', 'sandwitch.client', 'browser', 'index.html');
+        : path.join(__dirname, 'dist', 'sandwitch.angular.client', 'browser', 'index.html');
 
     const LoadContent = () => {
         isdev ? win.loadURL(mainurl) : win.loadFile(mainurl);

@@ -13,7 +13,7 @@ This project is constructed using a micro-services oriented architecture:
 
 .NET MVC Api. In this service, operations related to the beaches' flag status are performed
 
-- CLIENT
+- ANGULAR CLIENT
 
 [![Build Angular App](https://github.com/javierpardollama/HYPERDRIVE/actions/workflows/node.js.yml/badge.svg)](https://github.com/javierpardollama/HYPERDRIVE/actions/workflows/node.js.yml)
 

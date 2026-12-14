@@ -23,7 +23,7 @@ Angular Web Application. Provides a unified User Interface to perform all the op
 
 [![Build React App](https://github.com/javierpardollama/SANDWITCH/actions/workflows/react-client.yml/badge.svg)](https://github.com/javierpardollama/SANDWITCH/actions/workflows/react-client.yml)
 
-Angular Web Application. Provides a unified User Interface to perform all the operations.
+React Web Application. Provides a unified User Interface to perform all the operations.
 
 ## GETTING STARTED
 

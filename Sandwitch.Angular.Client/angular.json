@@ -103,13 +103,13 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "Sandwitch.Angular.Client:build:production"
+              "buildTarget": "sandwitch.angular.client:build:production"
             },
             "staging": {
-              "buildTarget": "Sandwitch.Angular.Client:build:staging"
+              "buildTarget": "sandwitch.angular.client:build:staging"
             },
             "development": {
-              "buildTarget": "Sandwitch.Angular.Web:build:development"
+              "buildTarget": "sandwitch.angular.client:build:development"
             }
           },
           "defaultConfiguration": "development"

@@ -1,0 +1,80 @@
+{
+  "name": "sandwitch.angular.client",
+  "description": "Solution for managing the current state of the spanish beaches.",
+  "license": "MIT",
+  "keywords": [
+    "angular-app",
+    "angular22",
+    "cqrs-application",
+    "beachwatch-data",
+    "document-processing",
+    "mit-licensed",
+    "net11",
+    "nunit-tests",
+    "selenium-tests",
+    "openapi31"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/javierpardollama/SANDWITCH"
+  },
+  "author": {
+    "name": "Javier Pardo",
+    "email": ""
+  },
+  "version": "0.0.0",
+  "main": "electron.main.js",
+  "scripts": {
+    "ng": "ng",
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" | node -e \"require('fs').rmSync('out', { recursive: true, force: true })\"",
+    "web": "ng serve --ssl",
+    "desktop": "ng serve --ssl | electron .",
+    "dev": "ng build --base-href ./  --configuration development",
+    "stg": "ng build --base-href ./  --configuration staging",
+    "prod": "ng build --base-href ./ --configuration production",
+    "doc": "npx compodoc -p tsconfig.doc.json",
+    "forge": "electron-forge start",
+    "package": "electron-forge package",
+    "make": "electron-forge make"
+  },
+  "private": true,
+  "packageManager": "npm@11.21.3",
+  "dependencies": {
+    "@angular/animations": "^22.3.3",
+    "@angular/cdk": "^22.3.3",
+    "@angular/common": "^22.3.3",
+    "@angular/compiler": "^22.3.3",
+    "@angular/core": "^22.3.3",
+    "@angular/forms": "^22.3.3",
+    "@angular/material": "^22.3.3",
+    "@angular/platform-browser": "^22.3.3",
+    "@angular/platform-browser-dynamic": "^22.3.3",
+    "@angular/router": "^22.3.3",
+    "@angular/service-worker": "^22.3.3",
+    "@opentelemetry/auto-instrumentations-web": "0.64.0",
+    "@opentelemetry/context-zone": "2.8.0",
+    "@opentelemetry/exporter-trace-otlp-http": "0.219.0",
+    "@opentelemetry/instrumentation": "0.219.0",
+    "@opentelemetry/sdk-trace-web": "2.8.0",
+    "electron-squirrel-startup": "^1.0.1",
+    "rxjs": "~7.5.0",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.15.0"
+  },
+  "devDependencies": {
+    "@angular/build": "22.3.1",
+    "@angular/cli": "22.3.1",
+    "@angular/compiler-cli": "22.3.3",
+    "@compodoc/compodoc": "2.0.0",
+    "@electron-forge/cli": "8.0.1",
+    "@electron-forge/maker-deb": "8.0.1",
+    "@electron-forge/maker-rpm": "8.0.1",
+    "@electron-forge/maker-squirrel": "8.0.1",
+    "@electron-forge/maker-zip": "8.0.1",
+    "@electron-forge/plugin-auto-unpack-natives": "8.0.1",
+    "@electron-forge/plugin-fuses": "8.0.1",
+    "@electron/fuses": "2.1.3",
+    "electron": "45.7.0",
+    "typescript": "~6.0.3"
+  }
+}

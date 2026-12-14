@@ -1,8 +1,32 @@
 {
   "name": "sandwitch.react.client",
-  "version": "0.1.0",
+ "description": "Solution for managing the current state of the spanish beaches.",
+  "license": "MIT",
+  "keywords": [
+    "react-app",
+    "react19",
+    "cqrs-application",
+    "beachwatch-data",
+    "document-processing",
+    "mit-licensed",
+    "net11",
+    "nunit-tests",
+    "selenium-tests",
+    "openapi31"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/javierpardollama/SANDWITCH"
+  },
+  "author": {
+    "name": "Javier Pardo",
+    "email": ""
+  },
+  "version": "0.0.0",
   "private": true,
+  "packageManager": "npm@11.21.3",
   "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" | node -e \"require('fs').rmSync('out', { recursive: true, force: true })\"",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

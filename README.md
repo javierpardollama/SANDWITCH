@@ -15,7 +15,13 @@ This project is constructed using a micro-services oriented architecture:
 
 - ANGULAR CLIENT
 
-[![Build Angular App](https://github.com/javierpardollama/HYPERDRIVE/actions/workflows/node.js.yml/badge.svg)](https://github.com/javierpardollama/HYPERDRIVE/actions/workflows/node.js.yml)
+[![Build Angular App](https://github.com/javierpardollama/HYPERDRIVE/actions/workflows/angular-client.yml/badge.svg)](https://github.com/javierpardollama/HYPERDRIVE/actions/workflows/angular-client.yml)
+
+Angular Web Application. Provides a unified User Interface to perform all the operations.
+
+- REACT CLIENT
+
+[![Build React App](https://github.com/javierpardollama/HYPERDRIVE/actions/workflows/react-client.yml/badge.svg)](https://github.com/javierpardollama/HYPERDRIVE/actions/workflows/react-client.yml)
 
 Angular Web Application. Provides a unified User Interface to perform all the operations.
 
